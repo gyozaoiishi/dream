@@ -39,10 +39,10 @@
 .photo-frame #vines{filter:none}.travel-wrap{padding:9% 0 8%}.travel-wrap .ticket-card{margin:0 16%;transform:rotate(-2deg)}.passport{width:52%}.passport.us{left:-25%;transform:translateY(-50%) rotate(-13deg)}.passport.kr{right:-25%;transform:translateY(-50%) rotate(14deg)}.camera-prop{width:22%;transform:rotate(-5deg)}
 
 /* V26 visitor-only palette */
-#themeToggle{display:inline-flex;align-items:center;gap:5px;font-size:10px;white-space:nowrap}#themeToggle span:first-child{font-size:15px;line-height:1}.butter-star{display:none}.plain-star{fill:currentColor}
-html[data-theme="butter"]{--theme-bg:#fffdf4;--theme-card:#fffdf4;--theme-ink:#42251c;--theme-border:#e9dfc1;--theme-soft:#fff5c8;--theme-muted:#80604e}
-html[data-theme="butter"] .hero,html[data-theme="butter"] .banner:not([style*="url"]){background-color:#fff5c8}html[data-theme="butter"] .since{background:#42251c;color:#fff5c8}html[data-theme="butter"] .since time{color:#fff5c8}html[data-theme="butter"] .plain-star{display:none}html[data-theme="butter"] .butter-star{display:inline}html[data-theme="butter"] .out .msg-text,html[data-theme="butter"] #bubble,html[data-theme="butter"] .choose-file{color:#fff5c8}html[data-theme="butter"] #themeToggle{background:#42251c;color:#fff5c8;border-color:#42251c}html[data-theme="butter"] dialog{background:#fffdf4;color:#42251c}html[data-theme="butter"] input,html[data-theme="butter"] textarea{background:#fffdf4;color:#42251c}html[data-theme="butter"] #ticketCard [fill="#262626"]{fill:#42251c}html[data-theme="butter"] #ticketCard [fill="#111"]{fill:#42251c}html[data-theme="butter"] #ticketCard [fill="#fafafa"]{fill:#fffdf4}
-@media(max-width:460px){header nav{gap:5px}#themeToggle span:last-child{display:none}header strong{min-width:0;overflow-wrap:anywhere}}
+.plain-star{fill:currentColor}
+
+
+@media(max-width:460px){header nav{gap:5px}header strong{min-width:0;overflow-wrap:anywhere}}
 
 /* V27 — shared font files and phone layout */
 @font-face{font-family:DreamSans;src:url("fonts/LiberationSans-Regular.ttf") format("truetype");font-style:normal;font-weight:400;font-display:swap}
@@ -51,7 +51,7 @@ html[data-theme="butter"] .hero,html[data-theme="butter"] .banner:not([style*="u
 @font-face{font-family:DreamKorean;src:url("fonts/Korean-Bold.woff") format("woff");font-style:normal;font-weight:600 900;font-display:swap;unicode-range:U+1100-11FF,U+3000-303F,U+3130-318F,U+A960-A97F,U+AC00-D7FF,U+FF00-FFEF}
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 body,.logo,.ticket-card svg{font-family:DreamSans,DreamKorean,Arial,Helvetica,sans-serif}
-.logo>div{-webkit-text-stroke:.022em currentColor}
+.logo>div{-webkit-text-stroke:.065em currentColor;paint-order:stroke fill;letter-spacing:-.055em;font-weight:900}
 button,input,textarea,select{font-family:inherit}
 @media(max-width:600px){
  main{margin:0 auto;padding:0 14px}
@@ -67,3 +67,10 @@ button,input,textarea,select{font-family:inherit}
  .hero .logo{font-size:clamp(22px,12cqw,70px)}
  .nav{height:48px}
 }
+
+/* V29: consistent heavy wordmark and neutral butter borders */
+
+@media(max-width:600px){.hero .logo{gap:12px}.logo>div{min-width:0}.logo svg{flex-shrink:0}}
+
+/* V30: identical desktop canvas on phones; native pinch zoom remains enabled. */
+body{min-width:1120px}main{width:1120px;max-width:1120px;margin:16px auto;padding:0 20px}.layout{grid-template-columns:210px minmax(0,1fr) 210px;gap:16px}.layout>aside:first-child{display:flex}.layout>aside:first-child>.nav{order:0}.layout>article{grid-column:auto;grid-row:auto;order:0}.banner{width:auto;margin:0;height:184px;border:1px solid #ddd;border-radius:6px}.panel{gap:16px}.hero{padding:24px}.hero .logo{font-size:clamp(22px,12cqw,70px);gap:clamp(12px,5cqw,26px)}.nav{height:52px}header{margin:12px 0;padding:14px 18px;gap:12px}header strong{font-size:22px}#dday{font-size:44px}.plain-star{fill:currentColor}

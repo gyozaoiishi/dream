@@ -45,4 +45,4 @@ async function putFile(file){if(!isAdmin||!cloud)throw Error('관리자 로그�
 async function uploadMedia(next){const cache=new Map();async function convert(v){if(typeof v!=='string'||!v.startsWith('data:image/'))return v;if(!cache.has(v))cache.set(v,putFile(await (await fetch(v)).blob()));return cache.get(v)}for(const k of ['banner','avatarJ','avatarG','commission'])next[k]=await convert(next[k]);next.photos=await Promise.all(next.photos.map(convert));return next}
 init();
 
-;(()=>{const button=document.getElementById('themeToggle');const root=document.documentElement;function sync(){const on=root.dataset.theme==='butter';button.setAttribute('aria-pressed',String(on));button.title=on?'Switch to Monochrome':'Switch to Butter Yellow';}sync();button.addEventListener('click',()=>{const on=root.dataset.theme!=='butter';if(on)root.dataset.theme='butter';else delete root.dataset.theme;try{localStorage.setItem('dream-visitor-theme',on?'butter':'mono')}catch(e){}sync();});})();
+
