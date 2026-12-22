@@ -31,3 +31,9 @@
 
 /* Open visa pages, behind the ticket; no cover or clipped outer edges. */
 .travel-wrap{overflow:visible;padding:24px 0 26px;margin:0 8px}.travel-wrap .ticket-card{margin:0 12%;z-index:2}.passport{display:block;background:none!important;padding:0;box-shadow:none;border:0;width:38%;height:auto;top:50%;color:inherit}.passport svg{display:block;width:100%;height:auto;filter:drop-shadow(1px 3px 2px #0002)}.passport.us{left:0;transform:translateY(-50%) rotate(-13deg)}.passport.kr{right:0;transform:translateY(-50%) rotate(13deg)}@media(max-width:600px){.travel-wrap{margin:0 5px;padding:18px 0}.travel-wrap .ticket-card{margin:0 9%}}
+
+/* V24: actual passport proportions; ticket rests across both pages. */
+.travel-wrap{overflow:hidden;margin:0;padding:8% 0 7%}.travel-wrap .ticket-card{margin:0 15%;transform:rotate(-2deg);filter:drop-shadow(0 2px 2px #0002)}.passport{width:48%;top:50%}.passport.us{left:-25%;transform:translateY(-50%) rotate(-13deg)}.passport.kr{right:-25%;transform:translateY(-50%) rotate(14deg)}.camera-prop{width:23%;transform:rotate(-5deg);margin:-9% 0 -2% auto}@media(max-width:600px){.travel-wrap{padding:8% 0 7%}.travel-wrap .ticket-card{margin:0 15%}}
+
+/* V25: flat vines, overlapping travel papers */
+.photo-frame #vines{filter:none}.travel-wrap{padding:9% 0 8%}.travel-wrap .ticket-card{margin:0 16%;transform:rotate(-2deg)}.passport{width:52%}.passport.us{left:-25%;transform:translateY(-50%) rotate(-13deg)}.passport.kr{right:-25%;transform:translateY(-50%) rotate(14deg)}.camera-prop{width:22%;transform:rotate(-5deg)}

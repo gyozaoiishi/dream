@@ -19,14 +19,14 @@ function drawVines(){
  // One continuous wrap: hidden behind the photo at both ends,
  // emerging above the top edge and disappearing behind the left edge.
  const paths=[
- ['M126 24 C130 8 132 -13 112 -19',bg,2.8],
- ['M112 -19 C95 -25 83 -10 72 0 C60 13 45 22 34 39 C22 57 8 65 0 78 C-12 97 -22 115 -15 128',fg,2.8],
- ['M-15 128 C-10 139 4 127 20 112',bg,2.8],
- ['M91 18 C96 3 99 -8 86 -12',bg,1.8],
- ['M86 -12 C70 -16 62 7 51 17 C35 31 27 25 13 46 C3 61 -7 71 -10 88',fg,1.8],
- ['M-10 88 C-14 100 3 105 15 96',bg,1.8]
+ ['M128 23 C135 5 123 -17 102 -15',bg,2.8],
+ ['M102 -15 C78 -14 72 9 54 25 C35 42 12 53 -2 76 C-17 100 -19 119 -8 126',fg,2.8],
+ ['M-8 126 C2 131 12 119 23 105',bg,2.8],
+ ['M94 18 C105 0 91 -12 77 -9',bg,1.8],
+ ['M77 -9 C58 -5 59 15 40 30 C20 45 7 48 -5 66 C-14 79 -15 91 -8 97',fg,1.8],
+ ['M-8 97 C0 104 12 92 18 83',bg,1.8]
  ];
- for(const [d,g,sw] of paths){const path=add(g,'path',{d,fill:'none',stroke:'currentColor','stroke-width':sw,'stroke-linecap':'round'});const len=path.getTotalLength();for(let t=17,i=0;t<len-8;t+=25+(i++%3)*5){const p=path.getPointAtLength(t),q=path.getPointAtLength(t+1),ang=Math.atan2(q.y-p.y,q.x-p.x)*180/Math.PI;add(g,'path',{d:i%2?'M-2 0 Q0 -3 4 -9 Q5 -3 2 1Z':'M-2 0 Q0 3 4 9 Q5 3 2 -1Z',fill:'currentColor',transform:`translate(${p.x} ${p.y}) rotate(${ang})`})}}
+ for(const [d,g,sw] of paths){const path=add(g,'path',{d,fill:'none',stroke:'currentColor','stroke-width':sw*1.65,'stroke-linecap':'round'});const len=path.getTotalLength();for(let t=17,i=0;t<len-8;t+=25+(i++%3)*5){const p=path.getPointAtLength(t),q=path.getPointAtLength(t+1),ang=Math.atan2(q.y-p.y,q.x-p.x)*180/Math.PI;add(g,'path',{d:i%2?'M-2 0 Q0 -3 4 -9 Q5 -3 2 1Z':'M-2 0 Q0 3 4 9 Q5 3 2 -1Z',fill:'currentColor',transform:`translate(${p.x} ${p.y}) rotate(${ang})`})}}
  }
 }
 $('commissionImage').addEventListener('load',drawVines);if(window.ResizeObserver)new ResizeObserver(drawVines).observe($('commissionImage'));else window.addEventListener('resize',drawVines);
