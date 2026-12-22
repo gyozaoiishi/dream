@@ -20,3 +20,9 @@
 .contact>div{flex:1;text-align:left}.contact small{margin-left:0;padding-left:0;text-indent:0;text-align:left;white-space:normal}.contact b{display:block;text-align:left}.photo-frame{isolation:isolate;margin:12px 8px}.photo-frame #vinesBack,.photo-frame #vines{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}.photo-frame #vinesBack{z-index:0}.photo-frame #commissionImage{position:relative;z-index:1}.photo-frame #vines{z-index:2;filter:drop-shadow(0 1px 0 #0002)}#messages{min-height:220px;padding:14px 12px}.message{margin:12px 0}.msg-text{line-height:1.45}.msg-compose{display:flex;align-items:center;gap:7px;padding:10px;border-top:1px solid #eee;color:#888;user-select:none}.msg-compose>span:first-child{font-size:19px}.msg-placeholder{flex:1;min-width:0;border:1px solid #ddd;border-radius:18px;padding:7px 9px;font-size:10px;color:#999}.msg-compose svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.4;flex-shrink:0}
 
 .hero{min-height:0;padding:24px}.hero .logo{flex:none;min-height:0}
+
+/* V19: keep the rear layer stationary so the wrap joins stay aligned. */
+.photo-frame #vines.grow{animation:wrap-fade .65s ease-out}@keyframes wrap-fade{from{opacity:0}to{opacity:1}}
+@media(prefers-reduced-motion:reduce){.photo-frame #vines.grow{animation:none}}
+
+.ticket-card{padding:5px 3px 10px;margin:0 3px;min-width:0;transform:rotate(-1deg);transform-origin:center}.ticket-card svg{display:block;width:100%;height:auto;font-family:Arial,Helvetica,sans-serif}.ticket-card[hidden]{display:none!important}@media(max-width:600px){.ticket-card{transform:none;margin:0;padding:3px 0 8px}}
