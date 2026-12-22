@@ -72,5 +72,42 @@ button,input,textarea,select{font-family:inherit}
 
 @media(max-width:600px){.hero .logo{gap:12px}.logo>div{min-width:0}.logo svg{flex-shrink:0}}
 
-/* V30: identical desktop canvas on phones; native pinch zoom remains enabled. */
-body{min-width:1120px}main{width:1120px;max-width:1120px;margin:16px auto;padding:0 20px}.layout{grid-template-columns:210px minmax(0,1fr) 210px;gap:16px}.layout>aside:first-child{display:flex}.layout>aside:first-child>.nav{order:0}.layout>article{grid-column:auto;grid-row:auto;order:0}.banner{width:auto;margin:0;height:184px;border:1px solid #ddd;border-radius:6px}.panel{gap:16px}.hero{padding:24px}.hero .logo{font-size:clamp(22px,12cqw,70px);gap:clamp(12px,5cqw,26px)}.nav{height:52px}header{margin:12px 0;padding:14px 18px;gap:12px}header strong{font-size:22px}#dday{font-size:44px}.plain-star{fill:currentColor}
+
+/* V32 — responsive canvas; original About Me glyph outlines, shared at every size. */
+body{min-width:0}
+main{width:100%;max-width:1120px;margin:16px auto;padding:0 20px}
+.hero .logo .wordmark{display:block;width:48%;height:auto;flex:0 0 48%;max-width:none;transform:none;overflow:visible}
+.hero .logo>svg:not(.wordmark){flex:0 0 auto}
+.plain-star{fill:currentColor}
+@media(max-width:950px){
+ .layout{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .layout>article{grid-column:1/-1;grid-row:1}
+}
+@media(max-width:600px){
+ body{font-size:14px}
+ main{margin:0 auto;padding:0 12px}
+ .banner{width:auto;margin:0 -12px;height:clamp(130px,40vw,200px);border:0;border-radius:0}
+ header{margin:12px 0;padding:13px 12px;gap:8px}
+ header strong{font-size:20px;overflow-wrap:anywhere}
+ .layout{grid-template-columns:minmax(0,1fr);gap:12px}
+ .layout>aside:first-child{display:contents}
+ .layout>aside:first-child>.nav{order:-3}
+ .layout>article{grid-row:auto;grid-column:1;order:-2}
+ .panel,aside,article{gap:12px}
+ .hero{padding:22px 20px}
+ .hero .logo{gap:12px}
+ .hero .logo .wordmark{width:64%;flex-basis:64%}
+ .hero .logo>svg:not(.wordmark){width:16%;max-width:66px}
+ .nav{height:52px}
+ .nav a{width:48px;height:44px}
+ h3{font-size:14px}
+ small,.since-bottom time{font-size:12px}
+ .msg-text,.msg-compose,.msg-placeholder{font-size:13px}
+ .music-controls button{font-size:15px;min-height:38px}
+ #playlist button{font-size:13px;padding:10px 8px}
+ #dday{font-size:44px}
+ .contact small{line-height:1.45}
+ input,textarea,select{font-size:16px}
+ #commissionCard{padding:12px}
+ .travel-wrap{margin:0}
+}
