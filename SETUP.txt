@@ -1,0 +1,5 @@
+1. Supabase SQL Editor에서 setup.sql 전체를 붙여넣고 Run.
+2. Authentication 설정에서 공개 회원가입 비활성화.
+3. index.html, style.css, script.js, supabase-config.js 네 파일만 GitHub에 업로드. 기존 config.json 유지.
+4. 사이트 강력 새로고침 후 LOGIN → 관리자 이메일/비밀번호 → EDIT → 저장. 최초 저장 전 기존 공개 설정 확인.
+5. 공개 가능한 사진과 음악만 업로드. 삭제된 파일은 Storage에서 자동 제거되지 않음.
