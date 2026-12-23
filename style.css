@@ -359,29 +359,17 @@ html[data-mobile-screen=info] header nav button {
 .msg-text {
   display: block;
   max-width: calc(100% - 29px);
-  padding: 7px;
-  border-radius: 5px;
+  padding: 8px 9px 6px;
+  border-radius: 10px;
   background: #eee;
   font-size: 10.5px;
-  line-height: 15.95px;
+  line-height: 16px;
   white-space: pre-wrap;
   overflow-wrap: anywhere;
 }
 .message.out .msg-text {
   background: #333;
   color: #fff;
-}
-.message:nth-child(2) .msg-text {
-  font-size: 10.3px;
-}
-.message:nth-child(3) .msg-text {
-  font-size: 10.7px;
-}
-.message:nth-child(5) .msg-text {
-  font-size: 11px;
-}
-.message:nth-child(6) .msg-text {
-  font-size: 10.8px;
 }
 .msg-compose {
   display: flex;
@@ -885,7 +873,12 @@ html[data-mobile-screen=info] footer {
   }
   .message .msg-text {
     font-size: 13px;
-    line-height: 18.85px;
+    line-height: 18px;
+    padding: 8px 11px 6px;
+    border-radius: 12px;
+  }
+  .msg-avatar {
+    margin-top: 4px;
   }
   .msg-avatar .avatar-letter {
     width: 9.9px;
