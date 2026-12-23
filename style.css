@@ -247,3 +247,5 @@ header #editableTitle{flex:1;min-width:0;display:flex;align-items:center;white-s
 
 /* ASCII heart: retain literal characters with lighter, tighter proportions */
 .ascii-heart{display:inline-block;font:inherit;letter-spacing:inherit;vertical-align:baseline;white-space:nowrap;}.ascii-heart-angle{display:inline-block;transform:translateY(-.045em);font:inherit;}
+
+.ascii-heart-line{display:block;white-space:pre;flex:none;min-width:0;font:inherit;letter-spacing:inherit;}
