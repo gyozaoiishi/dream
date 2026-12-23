@@ -1,0 +1,52 @@
+/* Figma fixes v53 — load after the existing style.css. */
+:root{--fig-inter:Inter,DreamSans,DreamKorean,sans-serif;--fig-noto:"Noto Sans KR",DreamKorean,DreamSans,sans-serif}
+/* Approved D-day: three independent layers, no extra outline stroke. */
+.since{height:143px!important;min-height:143px!important;position:relative!important;box-shadow:none!important;border:1px solid #ddd!important;border-radius:6px!important;padding:0!important;background:#fff!important}
+#dday{position:absolute!important;inset:0!important;transform:none!important;margin:0!important;display:block!important;max-width:none!important;pointer-events:none}
+#dday .fig-day-layer{position:absolute;top:47px;height:46px;display:flex;align-items:center;justify-content:center;overflow:visible}
+#dday .fig-day-d{left:calc(50% - 64.5px);width:43px}
+#dday .fig-day-plus{left:calc(50% - 26.5px);width:31px;top:43px}
+#dday .fig-day-number{left:calc(50% - 4.5px);width:69px}
+#dday svg{display:block;overflow:visible;flex:none;max-width:none;stroke:none;fill:#111}
+/* Keep 4+ digits within their own layer; two-digit geometry stays exact. */
+#dday .fig-day-number svg{max-width:69px;height:auto}
+.since .since-bottom{position:absolute!important;top:106px!important;left:50%!important;width:max-content!important;max-width:100%;transform:translateX(-50%)!important;justify-content:center!important;padding:0!important;margin:0!important}
+.day-star{top:11px!important;right:15px!important}
+@media(max-width:600px){
+ .since{height:106px!important;min-height:106px!important}
+ #dday .fig-day-layer{top:21px}
+ #dday .fig-day-plus{left:calc(50% - 27.5px);top:17px}
+ .since .since-bottom{top:78px!important}
+}
+/* Home uses Inter; the other Figma screens use Nimbus Sans. */
+html[data-mobile-screen=home] header #editableTitle,
+html[data-mobile-screen=home] header #editableTitle *,
+html[data-mobile-screen=home] header nav button,
+body footer,.typo-preview[data-typo-font=system],.typo-preview[data-typo-font=system] *{font-family:var(--fig-inter)}
+html[data-mobile-screen=home] header #editableTitle{font-weight:700;line-height:26.4px;letter-spacing:0}
+html[data-mobile-screen=home] header nav button{font-size:10px;font-weight:400;color:#cbcbcb}
+body footer{font-size:9.4px;font-weight:500}
+@media(min-width:601px){
+ html:not([data-mobile-screen=info]) header #editableTitle,
+ html:not([data-mobile-screen=info]) header #editableTitle *,
+ html:not([data-mobile-screen=info]) header nav button,
+ html:not([data-mobile-screen=info]) #profileCard>small,
+ html:not([data-mobile-screen=info]) #profileCard>p,
+ html:not([data-mobile-screen=info]) #messagesCard h3,
+ html:not([data-mobile-screen=info]) #messagesCard .msg-text,
+ html:not([data-mobile-screen=info]) #messagesCard .msg-compose span,
+ html:not([data-mobile-screen=info]) [data-mobile-panel=music] h3,
+ html:not([data-mobile-screen=info]) #songTitle,
+ html:not([data-mobile-screen=info]) #songArtist,
+ html:not([data-mobile-screen=info]) #musicTime{font-family:var(--fig-inter)}
+ html:not([data-mobile-screen=info]) #profileCard>small{font-size:9.8px}
+ html:not([data-mobile-screen=info]) #profileCard>p{font-size:12.1px;line-height:20.8px}
+ html:not([data-mobile-screen=info]) #messagesCard h3{font-size:11.4px}
+ html:not([data-mobile-screen=info]) #messagesCard .msg-text{font-size:10.5px;line-height:15.9px}
+ html:not([data-mobile-screen=info]) #messagesCard .msg-placeholder{font-size:9.5px}
+ html:not([data-mobile-screen=info]) [data-mobile-panel=music] h3{font-size:11.6px}
+ html:not([data-mobile-screen=info]) #songTitle{font-size:12.7px}
+ html:not([data-mobile-screen=info]) #songArtist{font-size:9.5px}
+ html:not([data-mobile-screen=info]) #musicTime{font-size:8.9px}
+}
+.music-controls #prev,.music-controls #next{font-family:var(--fig-noto)}
