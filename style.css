@@ -212,3 +212,17 @@ body h2,body h3,body b,body strong{font-weight:700}
 /* V40: boarding pass only. No passport backing; preserve paper and printed ink. */
 .travel-wrap{overflow:visible;padding:5% 0 4%;margin:0}
 .travel-wrap .ticket-card{margin:0 6%;transform:rotate(-2deg)}
+
+/* V41: independent desktop centering, bounded page width. */
+html, body { width: 100%; min-width: 0; max-width: 100%; }
+body { overflow-x: clip; }
+@media (min-width: 601px) {
+ body > main { display: block; position: relative; inset: auto; transform: none; width: min(100%, 1120px); max-width: 1120px; margin: 16px auto; padding: 0 20px; box-sizing: border-box; }
+ .content-shell { display: block; width: 100%; min-width: 0; }
+ .layout { width: 100%; min-width: 0; }
+ .layout > * { min-width: 0; }
+ .mobile-index { display: none; }
+}
+@media (min-width: 951px) {
+ .layout { grid-template-columns: 210px minmax(0, 1fr) 210px; }
+}
