@@ -10,9 +10,49 @@
   "noticeMore": "",
   "memo": "A little note for today.",
   "start": "2026-11-01",
-  "banner": "",
+  "banner": "banner-desktop.jpg",
   "avatarJ": "",
   "avatarG": "",
   "tracks": [],
-  "commission": ""
+  "commission": "",
+  "titleMobile": "",
+  "titleFont": "system",
+  "titleFontMobile": "system",
+  "bannerMobile": "banner-mobile.jpg",
+  "bannerGray": true,
+  "photos": [
+    "commission.jpg"
+  ],
+  "cameraVisible": false,
+  "hermit": false,
+  "creditVisible": false,
+  "ticketVisible": true,
+  "messagesVisible": true,
+  "messages": [
+    {
+      "who": "G",
+      "text": "Joseph?"
+    },
+    {
+      "who": "J",
+      "text": "Yes, dear?"
+    },
+    {
+      "who": "G",
+      "text": "Nothing…"
+    },
+    {
+      "who": "J",
+      "text": "Miss me?"
+    },
+    {
+      "who": "G",
+      "text": "…Yes."
+    },
+    {
+      "who": "J",
+      "text": "Well... I might just believe you."
+    }
+  ],
+  "figDesignVersion": 3
 }
