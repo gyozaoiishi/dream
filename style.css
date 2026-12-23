@@ -144,7 +144,8 @@ body h2,body h3,body b,body strong{font-weight:700}
  #infoPanel{min-width:0;grid-column:1}
  .layout [data-mobile-panel]{min-width:0;grid-column:1}
  html[data-mobile-screen=home] .layout [data-mobile-panel]:not([data-mobile-panel=home]),
- html[data-mobile-screen=info] .layout [data-mobile-panel]:not(:is([data-mobile-panel=info],[data-mobile-panel=profile],[data-mobile-panel=messages],[data-mobile-panel=memo])),
+ html[data-mobile-screen=info] .layout [data-mobile-panel]:not(:is([data-mobile-panel=info],[data-mobile-panel=profile],[data-mobile-panel=memo])),
+ html[data-mobile-screen=messages] .layout [data-mobile-panel]:not([data-mobile-panel=messages]),
  html[data-mobile-screen=music] .layout [data-mobile-panel]:not([data-mobile-panel=music]){display:none}
  #about{order:-3;padding:20px 14px}
  .since{order:-2;padding:20px 10px}
@@ -198,4 +199,12 @@ body h2,body h3,body b,body strong{font-weight:700}
  .travel-wrap .passport{width:47%;top:46%}
  .travel-wrap .passport.us{left:5%}
  .travel-wrap .passport.kr{right:5%}
+}
+
+/* V39: exact optical centering using original Nimbus glyph outlines. */
+.avatar-letter{display:block;width:.9em;height:.73em;pointer-events:none;flex:none}
+@media(max-width:600px){
+ .layout .contact[data-mobile-panel=messages]{order:-4}
+ .mobile-index svg{width:20px;height:20px;stroke-width:1.8}
+ .mobile-index a{border-radius:7px;color:#555}
 }
