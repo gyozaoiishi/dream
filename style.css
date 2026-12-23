@@ -280,3 +280,10 @@ header #editableTitle{flex:1;min-width:0;display:flex;align-items:center;white-s
 @media(max-width:600px){html:not([data-mobile-screen=info]) #profileCard{display:none!important}.since{min-height:106px}}
 .ticket-card img{display:block;width:100%;height:auto}
 header nav button,header nav #edit{border:0;background:transparent;color:#ccc;font-size:11px;font-weight:400;padding:6px 9px}
+.fig-dstar{display:block;width:17px;height:16px}
+#profileCard h2 .fig-star{display:block;width:11px;height:17px}
+.fig-since{display:block;width:86px;height:10px;margin:0 auto}
+.music-controls #play{display:grid;place-items:center;min-width:26px;min-height:28px}
+.fig-play{display:block;width:14px;height:16px}
+@media(min-width:601px){.since #dday{margin-top:20px}.since .since-bottom{margin-top:8px}}
+.music-progress small{text-align:center}
