@@ -144,11 +144,8 @@ body h2,body h3,body b,body strong{font-weight:700}
  #infoPanel{min-width:0;grid-column:1}
  .layout [data-mobile-panel]{min-width:0;grid-column:1}
  html[data-mobile-screen=home] .layout [data-mobile-panel]:not([data-mobile-panel=home]),
- html[data-mobile-screen=info] .layout [data-mobile-panel]:not([data-mobile-panel=info]),
- html[data-mobile-screen=profile] .layout [data-mobile-panel]:not([data-mobile-panel=profile]),
- html[data-mobile-screen=messages] .layout [data-mobile-panel]:not([data-mobile-panel=messages]),
- html[data-mobile-screen=music] .layout [data-mobile-panel]:not([data-mobile-panel=music]),
- html[data-mobile-screen=memo] .layout [data-mobile-panel]:not([data-mobile-panel=memo]){display:none}
+ html[data-mobile-screen=info] .layout [data-mobile-panel]:not(:is([data-mobile-panel=info],[data-mobile-panel=profile],[data-mobile-panel=messages],[data-mobile-panel=memo])),
+ html[data-mobile-screen=music] .layout [data-mobile-panel]:not([data-mobile-panel=music]){display:none}
  #about{order:-3;padding:20px 14px}
  .since{order:-2;padding:20px 10px}
  #commissionCard{order:-1}
@@ -189,3 +186,16 @@ body h2,body h3,body b,body strong{font-weight:700}
 .crop-mobile-preview{margin-top:12px}
 .crop-mobile-preview img{display:block;width:100%;height:auto;aspect-ratio:5/2;object-fit:cover;border-radius:4px;margin-top:5px}
 @media(max-width:600px){#cropDialog{padding:16px}.crop-actions button{min-height:44px}.crop-modes button{min-height:44px}}
+
+/* V38: three mobile index tabs and contained travel collage. */
+@media(max-width:600px){
+ #infoPanel{order:-5}
+ .layout [data-mobile-panel=profile]{order:-4}
+ #messagesCard{order:-3}
+ .layout [data-mobile-panel=memo]{order:-2}
+ .travel-wrap{overflow:visible;padding:12% 0 8%;margin:0}
+ .travel-wrap .ticket-card{margin:0 6%;transform:rotate(-2deg)}
+ .travel-wrap .passport{width:47%;top:46%}
+ .travel-wrap .passport.us{left:5%}
+ .travel-wrap .passport.kr{right:5%}
+}
