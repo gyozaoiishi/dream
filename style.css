@@ -1405,3 +1405,5 @@ header nav button, html[data-mobile-screen=info] header nav button {font-size: 1
 #songTitle, html[data-mobile-screen=info] #songTitle {font-size: 14px;}
 #songArtist, #musicTime, html[data-mobile-screen=info] #songArtist, html[data-mobile-screen=info] #musicTime {font-size: 12px;}
 }
+
+/* Keep text visible while the existing webfont stylesheet loads. */

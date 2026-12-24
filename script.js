@@ -78,39 +78,25 @@ async function init() { if (window.DREAM_PREVIEW_CONFIG) {
     apply();
     setInterval(day, 60000);
     return;
-} try {
-    await setupCloud();
-}
-catch (e) {
-    console.error("Supabase initialization failed", e);
-    cloud = null;
-} try {
-    config = await fetch('config.json', { cache: 'no-store' }).then(r => { if (!r.ok)
-        throw Error('config.json ' + r.status); return r.json(); });
-}
-catch {
-    config = { title: 'i love you n me <3', name: '★', username: '@ josephgyoza', bio: 'Joseph Joestar 夢', start: '2026-11-01', banner: 'banner-desktop.jpg', bannerMobile: 'banner-mobile.jpg', bannerGray: true, photos: ['commission.jpg'], tracks: [] };
-} if (cloud) {
-    try {
-        const { data, error } = await cloud.from("dream_settings").select("config").eq("id", 1).maybeSingle();
-        if (error)
-            throw error;
-        if (data?.config) {
-            const base = config;
-            config = { ...base, ...data.config };
-            if (!Object.hasOwn(data.config, "photos") && !data.config.commission && Array.isArray(base.photos))
-                config.photos = base.photos;
-        }
-    }
-    catch (e) {
-        console.error(e);
-        alert("공개 설정을 불러오지 못했습니다.");
-    }
-} if (config.start === '2025-12-23')
-    config.start = '2026-11-01'; for (const k of ['art1', 'art2', 'art3', 'notice'])
-    delete config[k]; if (config.noticeMore === '공지 내용을 입력하세요.')
-    config.noticeMore = ''; if (!Array.isArray(config.tracks) || (!config.tracks.length && config.audio))
-    config.tracks = config.audio ? [{ title: config.song || 'Our song', artist: config.artist || '', src: config.audio }] : []; normalize(); apply(); setInterval(day, 60000); }
+    revealAfterMedia();
+} else {
+    const fallback = {title:'i love you n me <3',name:'★',username:'@ josephgyoza',bio:'Joseph Joestar 夢',start:'2026-11-01',banner:'banner-desktop.jpg',bannerMobile:'banner-mobile.jpg',bannerGray:true,photos:['commission.jpg'],tracks:[]};
+    const cached = readPublicCache();
+    if(cached){ config=cached; preparePublic(); apply(); revealAfterMedia(); }
+    const baseTask=fetch('config.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw Error('config.json '+r.status);return r.json();}).catch(()=>null);
+    const cloudTask=setupCloud().catch(e=>console.warn('Auth initialization:',e));
+    const remoteTask=(async()=>{ if(!cloud)return null; try {const {data,error}=await cloud.from('dream_settings').select('config').eq('id',1).maybeSingle();if(error)throw error;return data?.config||null;}catch(e){console.warn('Public settings:',e);return null;}})();
+    if(!cached){const base=await Promise.race([baseTask,new Promise(r=>setTimeout(()=>r(null),700))]); config={...fallback,...(base||{})};preparePublic();apply();revealAfterMedia();}
+    const [base,remote]=await Promise.all([baseTask,remoteTask]);
+    if(remote||(!cached&&base)){const next={...fallback,...(base||{}),...(remote||{})};if(remote&&!Object.hasOwn(remote,'photos')&&remote.commission)next.photos=[remote.commission];if(!isAdmin||!$('editor').open){config=next;preparePublic();apply();writePublicCache();}}
+    void cloudTask;
+    setInterval(day,60000);
+}}
+const PUBLIC_CACHE='gz-dream-public-v56';
+function readPublicCache(){try{const v=JSON.parse(localStorage.getItem(PUBLIC_CACHE));return v&&typeof v==='object'&&!Array.isArray(v)?v:null;}catch{return null;}}
+function writePublicCache(){try{localStorage.setItem(PUBLIC_CACHE,JSON.stringify(config));}catch{}}
+function preparePublic(){if(config.start==='2025-12-23')config.start='2026-11-01';for(const k of ['art1','art2','art3','notice'])delete config[k];if(config.noticeMore==='공지 내용을 입력하세요.')config.noticeMore='';if(!Array.isArray(config.tracks)||(!config.tracks.length&&config.audio))config.tracks=config.audio?[{title:config.song||'Our song',artist:config.artist||'',src:config.audio}]:[];normalize();}
+function revealAfterMedia(){const banner=(mobileViewport.matches&&config.bannerMobile)||config.banner||config.bannerMobile;const sources=[banner];if(config.ticketVisible)sources.push('boarding-pass.png');if(config.photos?.length)sources.push(config.photos[photoIndex]);const jobs=sources.filter(Boolean).map(src=>new Promise(resolve=>{const img=new Image();img.onload=img.onerror=resolve;img.src=src;if(img.complete)resolve();}));Promise.race([Promise.all(jobs),new Promise(r=>setTimeout(r,1800))]).then(()=>window.dreamReveal?.());}
 function infoItems() { return Array.isArray(config.infoItems) ? config.infoItems : [{ title: 'Dream type', body: config.type || '' }, { title: 'Interaction', body: config.interaction || '' }, { title: 'Before you follow', body: config.before || '' }]; }
 function renderInfo() { const box = $('infoItems'); box.replaceChildren(); for (const item of infoItems()) {
     const d = document.createElement('details'), t = document.createElement('summary'), p = document.createElement('p');
@@ -416,6 +402,7 @@ $('form').onsubmit = async (e) => { e.preventDefault(); if (window.DREAM_PREVIEW
     if (error)
         throw error;
     config = next;
+    writePublicCache();
     apply();
     $('editor').close();
 }
@@ -437,7 +424,7 @@ function loadTrack(i, play) { const tracks = config.tracks || []; $('seek').styl
     $('songTitle').textContent = 'No track';
     $('songArtist').textContent = 'Add music in EDIT';
     return;
-} current = (i + tracks.length) % tracks.length; const t = tracks[current]; $('songTitle').textContent = t.title || 'Untitled'; $('songArtist').textContent = t.artist || ''; audio.src = t.src; [...$('playlist').children].forEach((b, j) => b.classList.toggle('selected', j === current)); if (play)
+} current = (i + tracks.length) % tracks.length; const t = tracks[current]; $('songTitle').textContent = t.title || 'Untitled'; $('songArtist').textContent = t.artist || ''; if(audio.getAttribute("src") !== t.src) audio.src = t.src; [...$('playlist').children].forEach((b, j) => b.classList.toggle('selected', j === current)); if (play)
     audio.play().catch(() => { $('songArtist').textContent = '재생할 수 없는 파일 또는 링크'; }); }
 $('play').onclick = () => { if (!(config.tracks || []).length)
     return; if (audio.paused)
