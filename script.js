@@ -475,6 +475,17 @@ function ytMetadata(data) {
     if (/handlebars/i.test(title)) return ['Handlebars', 'JENNIE, Dua Lipa'];
     return [title, artist];
 }
+function floatText(el, text) {
+    let span = el.firstElementChild;
+    if (!span || span.textContent !== text) {
+        span = document.createElement('span'); span.textContent = text; el.replaceChildren(span);
+    }
+    if (!el.clientWidth) return;
+    const over = Math.max(0, Math.ceil(span.scrollWidth - el.clientWidth));
+    span.style.setProperty('--shift', -over + 'px');
+    span.style.setProperty('--time', Math.max(5, over / 12 + 3) + 's');
+    span.classList.toggle('floating', over > 0);
+}
 function ytUpdate() {
     if (!ytList || !ytReady || ytFailed) return;
     const data = yt.getVideoData?.() || {}, state = yt.getPlayerState(), playing = state === 1;
@@ -482,9 +493,9 @@ function ytUpdate() {
     const ready = data.video_id && data.title && total > 0 && (state === 1 || state === 2 || state === 5);
     if (ready && (!ytPending || data.video_id !== ytShown || playing)) {
         const [title, artist] = ytMetadata(data);
-        $('songTitle').textContent = title; $('songTitle').title = title;
-        $('songArtist').textContent = artist; $('songArtist').title = artist;
-        document.querySelector('.track>span').style.backgroundImage = `url("https://i.ytimg.com/vi/${data.video_id}/mqdefault.jpg")`;
+        floatText($('songTitle'), title); $('songTitle').title = title;
+        floatText($('songArtist'), artist); $('songArtist').title = artist;
+        document.querySelector('.track>span').style.backgroundImage = (title === "Love Hangover" || title === "Handlebars") ? 'url("ruby-cover.webp?v=65")' : `url("https://i.ytimg.com/vi/${data.video_id}/mqdefault.jpg")`;
         ytShown = data.video_id; ytPending = false;
         $('seek').value = 100 * now / total;
         $('musicTime').textContent = fmt(now) + ' / ' + fmt(total);
