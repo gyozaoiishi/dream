@@ -576,6 +576,7 @@ html[data-mobile-screen=info] header nav button {
 }
 #infoPanel details p {
   margin-top: 10px;
+  padding-left: 12px;
   white-space: pre-wrap;
   overflow-wrap: anywhere;
   color: #777;
@@ -1473,15 +1474,12 @@ header nav button, html[data-mobile-screen=info] header nav button {font-size: 1
   display: inline-block;
 }
 #musicCard.yt .floating {
-  animation: float-text var(--time) ease-in-out infinite alternate;
+  animation: float-text var(--time) linear infinite;
 }
 @keyframes float-text {
-  0%,15% {
-    transform: translateX(0);
-  }
-  85%,100% {
-    transform: translateX(var(--shift));
-  }
+  0%, 20% { transform: translateX(0); }
+  90%, 99.99% { transform: translateX(var(--shift)); }
+  100% { transform: translateX(0); }
 }
 @media(prefers-reduced-motion:reduce) {
   #musicCard.yt .floating {

@@ -58,6 +58,14 @@ function drawDday(n) {
     number.style.width = numberWidth + 'px';
     cluster.append(figDayLayer('D', 'fig-day-d'), figDayLayer(sign, 'fig-day-plus'), number);
     box.replaceChildren(cluster);
+    // Center the visible glyph ink, rather than the asymmetric Figma layer boxes.
+    const bounds = [...cluster.querySelectorAll('path')].map(p => p.getBoundingClientRect()).filter(r => r.width > 0);
+    const card = box.getBoundingClientRect();
+    if (card.width && bounds.length) {
+        const left = Math.min(...bounds.map(r => r.left));
+        const right = Math.max(...bounds.map(r => r.right));
+        cluster.style.marginLeft = ((card.left + card.right - left - right) / 2) + 'px';
+    }
 }
 async function init() { if (window.DREAM_PREVIEW_CONFIG) {
     config = structuredClone(window.DREAM_PREVIEW_CONFIG);
