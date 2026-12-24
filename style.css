@@ -7,7 +7,7 @@
   --theme-muted: #777;
   --theme-soft: #eee;
   --nimbus: DreamSans,DreamKorean,Arial,sans-serif;
-  --inter: Inter,DreamSans,DreamKorean,Arial,sans-serif;
+  --inter: var(--nimbus);
   --dream-font: var(--nimbus);
   --noto: "Noto Sans KR",DreamKorean,var(--nimbus);
 }
@@ -359,11 +359,11 @@ html[data-mobile-screen=info] header nav button {
 .msg-text {
   display: block;
   max-width: calc(100% - 29px);
-  padding: 8px 9px 6px;
-  border-radius: 10px;
+  padding: 7px;
+  border-radius: 5px;
   background: #eee;
   font-size: 10.5px;
-  line-height: 16px;
+  line-height: 15.95px;
   white-space: pre-wrap;
   overflow-wrap: anywhere;
 }
@@ -371,6 +371,10 @@ html[data-mobile-screen=info] header nav button {
   background: #333;
   color: #fff;
 }
+
+
+
+
 .msg-compose {
   display: flex;
   align-items: center;
@@ -873,12 +877,7 @@ html[data-mobile-screen=info] footer {
   }
   .message .msg-text {
     font-size: 13px;
-    line-height: 18px;
-    padding: 8px 11px 6px;
-    border-radius: 12px;
-  }
-  .msg-avatar {
-    margin-top: 4px;
+    line-height: 18.85px;
   }
   .msg-avatar .avatar-letter {
     width: 9.9px;
@@ -1394,4 +1393,15 @@ dialog .image-preview:not([src]) {
   .crop-actions button {
     min-height: 44px;
   }
+}
+/* Unified typography across tabs; preserve D-day vector and artwork. */
+:root { --noto: var(--nimbus); }
+header nav button, html[data-mobile-screen=info] header nav button {font-size: 11px;}
+#messagesCard h3, [data-mobile-panel=music] h3, html[data-mobile-screen=info] [data-mobile-panel=music] h3 {font-size: 12px;}
+#songTitle, html[data-mobile-screen=info] #songTitle {font-size: 13px;}
+#songArtist, #musicTime, html[data-mobile-screen=info] #songArtist, html[data-mobile-screen=info] #musicTime {font-size: 10px;}
+@media(max-width: 767px) {
+#messagesCard h3, [data-mobile-panel=music] h3, html[data-mobile-screen=info] [data-mobile-panel=music] h3 {font-size: 14px;}
+#songTitle, html[data-mobile-screen=info] #songTitle {font-size: 14px;}
+#songArtist, #musicTime, html[data-mobile-screen=info] #songArtist, html[data-mobile-screen=info] #musicTime {font-size: 12px;}
 }
