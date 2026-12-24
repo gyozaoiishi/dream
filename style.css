@@ -747,8 +747,8 @@ html[data-mobile-screen=info] footer {
     margin: 12px 0;
     gap: 8px;
   }
-  html:not([data-mobile-screen=home]) header {
-    margin-top: 0;
+  html[data-mobile-screen] header {
+    margin-top: 12px;
   }
   header nav {
     gap: 12px;
