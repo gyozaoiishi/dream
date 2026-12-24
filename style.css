@@ -1407,3 +1407,87 @@ header nav button, html[data-mobile-screen=info] header nav button {font-size: 1
 }
 
 /* Keep text visible while the existing webfont stylesheet loads. */
+
+/* YouTube playlist: same Figma card on PC and mobile; the current cover fills the note box. */
+#musicCard.yt .track>span {
+  background: center/cover no-repeat;
+}
+#musicCard.yt .track>span[style*="url"] {
+  color: transparent;
+}
+#musicCard.yt .track>div {
+  flex: 1;
+}
+#musicCard.yt #songTitle,#musicCard.yt #songArtist {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+#musicCard.yt #seek {
+  appearance: none;
+  -webkit-appearance: none;
+  height: 16px;
+  background: linear-gradient(#ddd,#ddd) center/100% 2px no-repeat;
+}
+#musicCard.yt #seek::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #111;
+}
+#musicCard.yt #seek::-moz-range-thumb {
+  width: 8px;
+  height: 8px;
+  border: 0;
+  border-radius: 50%;
+  background: #111;
+}
+#ytCard {
+  overflow: hidden;
+  font-family: var(--inter);
+}
+.yt-frame {
+  height: 200px;
+  background: #eee;
+}
+.yt-frame iframe {
+  display: block;
+  width: 100%;
+  height: 200px;
+  border: 0;
+}
+.yt-link {
+  display: block;
+  padding: 11px;
+  text-align: center;
+  font-size: 10px;
+  color: #888;
+}
+@media(max-width:600px) {
+  #ytCard .yt-link {
+    font-size: 12px;
+  }
+}
+#musicCard.yt #songTitle>span,#musicCard.yt #songArtist>span {
+  display: inline-block;
+}
+#musicCard.yt .floating {
+  animation: float-text var(--time) ease-in-out infinite alternate;
+}
+@keyframes float-text {
+  0%,15% {
+    transform: translateX(0);
+  }
+  85%,100% {
+    transform: translateX(var(--shift));
+  }
+}
+@media(prefers-reduced-motion:reduce) {
+  #musicCard.yt .floating {
+    animation: none;
+  }
+  #musicCard.yt #songTitle>span,#musicCard.yt #songArtist>span {
+    display: inline;
+  }
+}

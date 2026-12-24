@@ -2,7 +2,7 @@ const $ = id => document.getElementById(id);
 const PLAY_SVG = '<img class="fig-play" src="play-icon.svg" alt="">';
 let config = {};
 const key = 'gz-dream-v7';
-const labels = { title: '사이트 제목', name: '이름', username: '아이디', bio: '소개', type: '드림 유형', interaction: '교류', before: '팔로우 전', statusJ: '죠셉 상태 메시지', statusG: '교자 상태 메시지', memoAuthor: '메모 작성자', photoCredit: '사진 크레딧', memo: '메모', start: '시작 날짜', banner: '배너 이미지 경로', avatarJ: '죠셉 사진 경로', avatarG: '메시지 G 아바타 사진 경로', commission: '대표 커미션 이미지' };
+const labels = { title: '사이트 제목', name: '이름', username: '아이디', bio: '소개', type: '드림 유형', interaction: '교류', before: '팔로우 전', statusJ: '죠셉 상태 메시지', statusG: '교자 상태 메시지', memoAuthor: '메모 작성자', photoCredit: '사진 크레딧', memo: '메모', start: '시작 날짜', banner: '배너 이미지 경로', avatarJ: '죠셉 사진 경로', avatarG: '메시지 G 아바타 사진 경로', commission: '대표 커미션 이미지', ytPlaylist: '유튜브뮤직 플레이리스트 링크 (비우면 아래 음악 파일 사용)' };
 function apply() { document.querySelectorAll('[data-key]').forEach(e => { const v = config[e.dataset.key] || ''; if (e.dataset.key === 'name' && v === '★') {
     e.innerHTML = '<img class="fig-star" src="profile-star.svg" alt="">';
     e.setAttribute('aria-label', v);
@@ -105,7 +105,7 @@ function renderInfo() { const box = $('infoItems'); box.replaceChildren(); for (
     d.append(t, p);
     box.append(d);
 } }
-const groups = [['General', '사이트 제목과 최상단 배너', ['title', 'banner']], ['Home', '대표 커미션 및 항공권', []], ['Info', '공지 페이지의 토글 제목과 본문', []], ['Profile', '프로필 및 메시지 아바타', ['name', 'username', 'bio', 'avatarJ', 'avatarG']], ['D-day', '기념일 계산에 사용하는 시작 날짜', ['start']], ['Music', '음악 재생 목록 설정', []]];
+const groups = [['General', '사이트 제목과 최상단 배너', ['title', 'banner']], ['Home', '대표 커미션 및 항공권', []], ['Info', '공지 페이지의 토글 제목과 본문', []], ['Profile', '프로필 및 메시지 아바타', ['name', 'username', 'bio', 'avatarJ', 'avatarG']], ['D-day', '기념일 계산에 사용하는 시작 날짜', ['start']], ['Music', '음악 재생 목록 설정', ['ytPlaylist']]];
 $('edit').onclick = () => { if (!isAdmin)
     return; const fields = $('fields'); fields.replaceChildren(); const nav = document.createElement('div'); nav.className = 'edit-tabs'; const panels = document.createElement('div'); panels.className = 'edit-panels'; fields.append(nav, panels); groups.forEach(([name, hint, keys], i) => { const button = document.createElement('button'); button.type = 'button'; button.textContent = name; const panel = document.createElement('div'); panel.className = 'edit-panel'; panel.hidden = i !== 0; button.classList.toggle('active', i === 0); button.onclick = () => { [...panels.children].forEach(p => p.hidden = p !== panel); [...nav.children].forEach(b => b.classList.toggle('active', b === button)); }; nav.append(button); panels.append(panel); const h = document.createElement('h3'); h.textContent = name; const desc = document.createElement('p'); desc.className = 'edit-hint'; desc.textContent = hint; panel.append(h, desc); for (const k of keys) {
     const l = document.createElement('label');
@@ -416,7 +416,91 @@ finally {
 $('export').onclick = () => { const url = URL.createObjectURL(new Blob([JSON.stringify(collect(), null, 2)], { type: 'application/json' })); const a = document.createElement('a'); a.href = url; a.download = 'config.json'; a.click(); setTimeout(() => URL.revokeObjectURL(url), 1000); };
 let current = 0;
 const audio = $('audio');
-function renderMusic() { const tracks = config.tracks || []; current = Math.min(current, Math.max(0, tracks.length - 1)); const list = $('playlist'); list.replaceChildren(); tracks.forEach((t, i) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = String(i + 1).padStart(2, '0') + '  ' + (t.title || 'Untitled'); b.className = i === current ? 'selected' : ''; b.onclick = () => loadTrack(i, true); list.append(b); }); loadTrack(current, false); }
+// YouTube playlist: the visible player sits in its own card and drives the "Now playing" card.
+let yt = null, ytList = '', ytReady = false, ytTimer = 0, ytSkips = 0;
+function playlistId(value) { const m = String(value || '').match(/[?&]list=([\w-]+)/); return m ? m[1] : /^(PL|OL|RD)[\w-]+$/.test(value || '') ? value : ''; }
+function renderYouTube() {
+    const id = playlistId(config.ytPlaylist), changed = id !== ytList;
+    ytList = id;
+    $('ytCard').hidden = !id;
+    $('musicCard').classList.toggle('yt', !!id);
+    if (!id) {
+        if (changed && ytReady)
+            yt.stopVideo();
+        clearInterval(ytTimer);
+        ytTimer = 0;
+        document.querySelector('.track>span').style.backgroundImage = '';
+        return false;
+    }
+    $('ytLink').href = 'https://music.youtube.com/playlist?list=' + id;
+    $('playlist').replaceChildren();
+    audio.pause();
+    $('seek').style.visibility = '';
+    if (!ytTimer)
+        ytTimer = setInterval(ytUpdate, 500);
+    if (yt) {
+        if (changed && ytReady)
+            yt.cuePlaylist({ listType: 'playlist', list: id });
+        return true;
+    }
+    $('songTitle').textContent = '불러오는 중…';
+    $('songArtist').textContent = '';
+    const create = () => { if (!yt)
+        yt = new YT.Player('ytPlayer', { width: '100%', height: '200', playerVars: { listType: 'playlist', list: ytList, playsinline: 1, rel: 0 }, events: { onReady: () => { ytReady = true; ytUpdate(); }, onStateChange: e => { if (e.data === 1)
+                        ytSkips = 0; ytUpdate(); }, onError: () => { $('songArtist').textContent = '재생할 수 없는 곡이에요'; if (ytSkips++ < 3)
+                        yt.nextVideo(); } } }); };
+    if (window.YT?.Player)
+        create();
+    else {
+        window.onYouTubeIframeAPIReady = create;
+        const tag = document.createElement('script');
+        tag.src = 'https://www.youtube.com/iframe_api';
+        tag.id = 'ytApi';
+        tag.onerror = () => { $('songTitle').textContent = '유튜브를 불러오지 못했어요'; };
+        if (!$('ytApi'))
+            document.head.append(tag);
+    }
+    return true;
+}
+// Text that does not fit its line drifts slowly from end to end.
+function floatText(el, text) {
+    let span = el.firstElementChild;
+    if (!span || span.textContent !== text) {
+        span = document.createElement('span');
+        span.textContent = text;
+        el.replaceChildren(span);
+    }
+    if (!el.clientWidth)
+        return;
+    const over = Math.ceil(span.scrollWidth - el.clientWidth);
+    const shift = over > 0 ? -over + 'px' : '';
+    if (span.dataset.shift === shift)
+        return;
+    span.dataset.shift = shift;
+    span.style.setProperty('--shift', shift);
+    span.style.setProperty('--time', Math.max(5, over / 12 + 3) + 's');
+    span.classList.toggle('floating', over > 0);
+}
+function ytUpdate() {
+    if (!ytList || !ytReady)
+        return;
+    const data = yt.getVideoData?.() || {}, playing = yt.getPlayerState() === 1;
+    const cover = document.querySelector('.track>span');
+    floatText($('songTitle'), data.title || '재생 버튼을 눌러 주세요');
+    if (data.title)
+        floatText($('songArtist'), (data.author || '').replace(/ - Topic$/, ''));
+    cover.style.backgroundImage = data.video_id ? `url("https://i.ytimg.com/vi/${data.video_id}/mqdefault.jpg")` : '';
+    const now = yt.getCurrentTime() || 0, total = yt.getDuration() || 0;
+    $('seek').value = total ? 100 * now / total : 0;
+    $('musicTime').textContent = fmt(now) + ' / ' + fmt(total);
+    $('musicCard').classList.toggle('playing', playing);
+    if ($('play').dataset.playing !== String(playing)) {
+        $('play').dataset.playing = String(playing);
+        $('play').innerHTML = playing ? '<svg class="fig-play" viewBox="0 0 14 16" aria-hidden="true"><path d="M1 0h4v16H1zM9 0h4v16H9z" fill="#111"/></svg>' : PLAY_SVG;
+    }
+}
+function renderMusic() { if (renderYouTube())
+    return; const tracks = config.tracks || []; current = Math.min(current, Math.max(0, tracks.length - 1)); const list = $('playlist'); list.replaceChildren(); tracks.forEach((t, i) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = String(i + 1).padStart(2, '0') + '  ' + (t.title || 'Untitled'); b.className = i === current ? 'selected' : ''; b.onclick = () => loadTrack(i, true); list.append(b); }); loadTrack(current, false); }
 function loadTrack(i, play) { const tracks = config.tracks || []; $('seek').style.visibility = tracks.length ? '' : 'hidden'; if (!tracks.length) {
     audio.pause();
     audio.removeAttribute('src');
@@ -426,20 +510,29 @@ function loadTrack(i, play) { const tracks = config.tracks || []; $('seek').styl
     return;
 } current = (i + tracks.length) % tracks.length; const t = tracks[current]; $('songTitle').textContent = t.title || 'Untitled'; $('songArtist').textContent = t.artist || ''; if(audio.getAttribute("src") !== t.src) audio.src = t.src; [...$('playlist').children].forEach((b, j) => b.classList.toggle('selected', j === current)); if (play)
     audio.play().catch(() => { $('songArtist').textContent = '재생할 수 없는 파일 또는 링크'; }); }
-$('play').onclick = () => { if (!(config.tracks || []).length)
+$('play').onclick = () => { if (ytList) {
+    if (ytReady)
+        yt.getPlayerState() === 1 ? yt.pauseVideo() : yt.playVideo();
+    return;
+} if (!(config.tracks || []).length)
     return; if (audio.paused)
     audio.play().catch(() => { $('songArtist').textContent = '재생할 수 없는 파일 또는 링크'; });
 else
     audio.pause(); };
-$('prev').onclick = () => loadTrack(current - 1, true);
-$('next').onclick = () => loadTrack(current + 1, true);
+$('prev').onclick = () => ytList ? ytReady && yt.previousVideo() : loadTrack(current - 1, true);
+$('next').onclick = () => ytList ? ytReady && yt.nextVideo() : loadTrack(current + 1, true);
 audio.onended = () => loadTrack(current + 1, true);
 audio.onplay = () => { $('play').textContent = 'Ⅱ'; };
 audio.onpause = () => { $('play').innerHTML = PLAY_SVG; };
 const fmt = n => Number.isFinite(n) ? Math.floor(n / 60) + ':' + String(Math.floor(n % 60)).padStart(2, '0') : '0:00';
-function progress() { $('seek').value = audio.duration ? 100 * audio.currentTime / audio.duration : 0; $('musicTime').textContent = fmt(audio.currentTime) + ' / ' + fmt(audio.duration); }
+function progress() { if (ytList)
+    return; $('seek').value = audio.duration ? 100 * audio.currentTime / audio.duration : 0; $('musicTime').textContent = fmt(audio.currentTime) + ' / ' + fmt(audio.duration); }
 audio.ontimeupdate = audio.onloadedmetadata = audio.onemptied = progress;
-$('seek').oninput = () => { if (Number.isFinite(audio.duration))
+$('seek').oninput = () => { if (ytList) {
+    if (ytReady)
+        yt.seekTo(yt.getDuration() * $('seek').value / 100, true);
+    return;
+} if (Number.isFinite(audio.duration))
     audio.currentTime = audio.duration * $('seek').value / 100; };
 function buildTracks(fields) { const box = document.createElement('section'); box.className = 'pad'; const h = document.createElement('b'); h.textContent = 'Playlist'; const hint = document.createElement('p'); hint.textContent = 'GitHub에 올린 음악 파일 경로 (예: assets/song.mp3) 또는 직접 재생 가능한 HTTPS 음악 주소를 입력하세요.'; const rows = document.createElement('div'); const add = document.createElement('button'); add.type = 'button'; add.textContent = '+ 곡 추가'; function row(t = {}) { const r = document.createElement('div'); r.className = 'track-edit'; for (const [cls, ph, val] of [['track-title', '곡 제목', t.title], ['track-artist', '가수', t.artist], ['track-src', '음악 파일 경로 / URL', t.src]]) {
     const input = document.createElement('input');
@@ -510,7 +603,7 @@ tab();
 if (document.fonts)
     document.fonts.ready.then(() => { if (config.ticketVisible !== undefined)
         tab(); });
-const defaults = { logoText: "i trip and fall in love", logoTextMobile: "", logoFont: "pinyon", logoFontMobile: "pinyon", titleMobile: "", titleFont: "system", titleFontMobile: "system", ticketVisible: true, cameraVisible: true, ticketPassengers: "JOSEPH JOESTAR", ticketFrom: "JFK", ticketTo: "ICN", ticketFromCity: "NEW YORK", ticketToCity: "SEOUL", ticketSeats: "01A", ticketFlight: "JG1101", ticketTime: "09:27", ticketGate: "O67", ticketCabin: "FIRST", hermit: true, hermitMotion: true, creditVisible: true, hermitColor: '#78608f', photoCredit: 'Photo by Hermit Purple.', statusJ: "Still got it, don't I?", statusG: '...Unfortunately, yes.', memoAuthor: '— Joseph', anniversary: true, easter: true, messagesVisible: true, messages: [{ "who": "G", "text": "Joseph?" }, { "who": "J", "text": "Yes, dear?" }, { "who": "G", "text": "Nothing…" }, { "who": "J", "text": "Miss me?" }, { "who": "G", "text": "…Yes." }, { "who": "J", "text": "Well... I might just believe you." }] };
+const defaults = { ytPlaylist: 'https://music.youtube.com/playlist?list=PLK1f3u7tDrtg', logoText: "i trip and fall in love", logoTextMobile: "", logoFont: "pinyon", logoFontMobile: "pinyon", titleMobile: "", titleFont: "system", titleFontMobile: "system", ticketVisible: true, cameraVisible: true, ticketPassengers: "JOSEPH JOESTAR", ticketFrom: "JFK", ticketTo: "ICN", ticketFromCity: "NEW YORK", ticketToCity: "SEOUL", ticketSeats: "01A", ticketFlight: "JG1101", ticketTime: "09:27", ticketGate: "O67", ticketCabin: "FIRST", hermit: true, hermitMotion: true, creditVisible: true, hermitColor: '#78608f', photoCredit: 'Photo by Hermit Purple.', statusJ: "Still got it, don't I?", statusG: '...Unfortunately, yes.', memoAuthor: '— Joseph', anniversary: true, easter: true, messagesVisible: true, messages: [{ "who": "G", "text": "Joseph?" }, { "who": "J", "text": "Yes, dear?" }, { "who": "G", "text": "Nothing…" }, { "who": "J", "text": "Miss me?" }, { "who": "G", "text": "…Yes." }, { "who": "J", "text": "Well... I might just believe you." }] };
 function upgradeToFigma() { if (config.ticketFlight !== undefined)
     return; const swap = (k, from, to) => { if (config[k] === from)
     config[k] = to; }; swap('title', 'i love you n me', 'i love you n me <3'); swap('name', 'GZ', '★'); swap('username', '@ username', '@ josephgyoza'); swap('bio', 'Joseph Joestar dream', 'Joseph Joestar 夢'); swap('ticketPassengers', 'JOSEPH JOESTAR & GYOZA', 'JOSEPH JOESTAR'); swap('ticketTo', 'CAI', 'ICN'); swap('ticketToCity', 'CAIRO', 'SEOUL'); swap('ticketSeats', '01A · 01B', '01A'); if (JSON.stringify(config.messages) === JSON.stringify([{ "who": "G", "text": "Joseph?" }, { "who": "J", "text": "Yes, sweetheart?" }, { "who": "G", "text": "Nothing…" }, { "who": "J", "text": "Miss me?" }, { "who": "G", "text": "…Yes." }, { "who": "J", "text": "Hehehe. I miss you too, darling. ♡" }]))
