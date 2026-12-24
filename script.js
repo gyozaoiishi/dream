@@ -2,7 +2,7 @@ const $ = id => document.getElementById(id);
 const PLAY_SVG = '<img class="fig-play" src="play-icon.svg" alt="">';
 let config = {};
 const key = 'gz-dream-v7';
-const labels = { title: '사이트 제목', name: '이름', username: '아이디', bio: '소개', type: '드림 유형', interaction: '교류', before: '팔로우 전', statusJ: '죠셉 상태 메시지', statusG: '교자 상태 메시지', memoAuthor: '메모 작성자', photoCredit: '사진 크레딧', memo: '메모', start: '시작 날짜', banner: '배너 이미지 경로', avatarJ: '죠셉 사진 경로', avatarG: '메시지 G 아바타 사진 경로', commission: '대표 커미션 이미지', ytPlaylist: '유튜브뮤직 플레이리스트 링크 (비우면 아래 음악 파일 사용)' };
+const labels = { title: '사이트 제목', name: '이름', username: '아이디', bio: '소개', type: '드림 유형', interaction: '교류', before: '팔로우 전', statusJ: '죠셉 상태 메시지', statusG: '교자 상태 메시지', memoAuthor: '메모 작성자', photoCredit: '사진 크레딧', memo: '메모', start: '시작 날짜', banner: '배너 이미지 경로', avatarJ: '메인 프로필 사진 경로', messageAvatarJ: '메시지 J 아바타 사진 경로', avatarG: '메시지 G 아바타 사진 경로', commission: '대표 커미션 이미지', ytPlaylist: '유튜브뮤직 플레이리스트 링크 (비우면 아래 음악 파일 사용)' };
 function apply() { document.querySelectorAll('[data-key]').forEach(e => { const v = config[e.dataset.key] || ''; if (e.dataset.key === 'name' && v === '★') {
     e.innerHTML = '<img class="fig-star" src="profile-star.svg" alt="">';
     e.setAttribute('aria-label', v);
@@ -105,7 +105,7 @@ function renderInfo() { const box = $('infoItems'); box.replaceChildren(); for (
     d.append(t, p);
     box.append(d);
 } }
-const groups = [['General', '사이트 제목과 최상단 배너', ['title', 'banner']], ['Home', '대표 커미션 및 항공권', []], ['Info', '공지 페이지의 토글 제목과 본문', []], ['Profile', '프로필 및 메시지 아바타', ['name', 'username', 'bio', 'avatarJ', 'avatarG']], ['D-day', '기념일 계산에 사용하는 시작 날짜', ['start']], ['Music', '음악 재생 목록 설정', ['ytPlaylist']]];
+const groups = [['General', '사이트 제목과 최상단 배너', ['title', 'banner']], ['Home', '대표 커미션 및 항공권', []], ['Info', '공지 페이지의 토글 제목과 본문', []], ['Profile', '프로필 및 메시지 아바타', ['name', 'username', 'bio', 'avatarJ', 'messageAvatarJ', 'avatarG']], ['D-day', '기념일 계산에 사용하는 시작 날짜', ['start']], ['Music', '음악 재생 목록 설정', ['ytPlaylist']]];
 $('edit').onclick = () => { if (!isAdmin)
     return; const fields = $('fields'); fields.replaceChildren(); const nav = document.createElement('div'); nav.className = 'edit-tabs'; const panels = document.createElement('div'); panels.className = 'edit-panels'; fields.append(nav, panels); groups.forEach(([name, hint, keys], i) => { const button = document.createElement('button'); button.type = 'button'; button.textContent = name; const panel = document.createElement('div'); panel.className = 'edit-panel'; panel.hidden = i !== 0; button.classList.toggle('active', i === 0); button.onclick = () => { [...panels.children].forEach(p => p.hidden = p !== panel); [...nav.children].forEach(b => b.classList.toggle('active', b === button)); }; nav.append(button); panels.append(panel); const h = document.createElement('h3'); h.textContent = name; const desc = document.createElement('p'); desc.className = 'edit-hint'; desc.textContent = hint; panel.append(h, desc); for (const k of keys) {
     const l = document.createElement('label');
@@ -119,7 +119,7 @@ $('edit').onclick = () => { if (!isAdmin)
         input.type = 'date';
     l.append(input);
     panel.append(l);
-    if (['banner', 'avatarJ', 'avatarG', 'commission'].includes(k)) {
+    if (['banner', 'avatarJ', 'messageAvatarJ', 'avatarG', 'commission'].includes(k)) {
         input.type = 'hidden';
         addPicker(l, input, k);
     }
@@ -210,7 +210,7 @@ function openImageCrop(img, key, onlyMode = null) {
 function addPicker(label, input, k) {
     const wrap = document.createElement('div');
     wrap.className = 'image-picker';
-    const cropEnabled = ['banner', 'avatarJ', 'avatarG'].includes(k);
+    const cropEnabled = ['banner', 'avatarJ', 'messageAvatarJ', 'avatarG'].includes(k);
     let mobileInput = null, mobilePreview = null, mobileFrame = null, sourceInput = null;
     if (k === 'banner') {
         mobileInput = document.createElement('input');
@@ -377,7 +377,7 @@ function addPicker(label, input, k) {
     };
 }
 $('close').onclick = () => $('editor').close();
-function collect() { const result = { ...config, ...Object.fromEntries(new FormData($('form'))), infoItems: [...document.querySelectorAll('.info-edit')].map(r => ({ title: r.querySelector('.info-title').value, body: r.querySelector('.info-body').value })), tracks: [...document.querySelectorAll('.track-edit')].map(row => ({ title: row.querySelector('.track-title').value, artist: row.querySelector('.track-artist').value, src: row.querySelector('.track-src').value.trim() })).filter(t => t.src) }; result.bannerGray = result.bannerGray === '1'; result.photos = [...document.querySelectorAll('.photo-source')].map(x => x.value).filter(Boolean); result.commission = result.photos[0] || ''; result.messages = [...document.querySelectorAll('.message-edit')].map(r => ({ who: r.querySelector('select').value, text: r.querySelector('textarea').value })).filter(m => m.text.trim()); for (const k of ['anniversary', 'easter', 'messagesVisible', 'ticketVisible']) {
+function collect() { const result = { ...config, ...Object.fromEntries(new FormData($('form'))), infoItems: [...document.querySelectorAll('.info-edit')].map(r => ({ title: r.querySelector('.info-title').value, body: r.querySelector('.info-body').value })), tracks: [...document.querySelectorAll('.track-edit')].map(row => ({ title: row.querySelector('.track-title').value, artist: row.querySelector('.track-artist').value, src: row.querySelector('.track-src').value.trim() })).filter(t => t.src) }; result.bannerGray = result.bannerGray === '1'; const photoRows = [...document.querySelectorAll('.photo-edit')].filter(r => r.querySelector('.photo-source').value); result.photos = photoRows.map(r => r.querySelector('.photo-source').value); result.commissionCredits = photoRows.map(r => r.querySelector('.commission-credit-input').value.trim()); result.commission = result.photos[0] || ''; result.messages = [...document.querySelectorAll('.message-edit')].map(r => ({ who: r.querySelector('select').value, text: r.querySelector('textarea').value })).filter(m => m.text.trim()); for (const k of ['anniversary', 'easter', 'messagesVisible', 'ticketVisible']) {
     const field = $('form').querySelector('[name=' + k + ']');
     if (field)
         result[k] = field.checked;
@@ -418,10 +418,12 @@ let current = 0;
 const audio = $('audio');
 // YouTube playlist: the visible player sits in its own card and drives the "Now playing" card.
 let yt = null, ytList = '', ytReady = false, ytTimer = 0, ytSkips = 0;
+let ytShown = "", ytPending = false, ytFailed = false;
 function playlistId(value) { const m = String(value || '').match(/[?&]list=([\w-]+)/); return m ? m[1] : /^(PL|OL|RD)[\w-]+$/.test(value || '') ? value : ''; }
 function renderYouTube() {
     const id = playlistId(config.ytPlaylist), changed = id !== ytList;
     ytList = id;
+    if (changed) { ytShown = ""; ytPending = false; ytFailed = false; ytSkips = 0; }
     $('ytCard').hidden = !id;
     $('musicCard').classList.toggle('yt', !!id);
     if (!id) {
@@ -432,7 +434,6 @@ function renderYouTube() {
         document.querySelector('.track>span').style.backgroundImage = '';
         return false;
     }
-    $('ytLink').href = 'https://music.youtube.com/playlist?list=' + id;
     $('playlist').replaceChildren();
     audio.pause();
     $('seek').style.visibility = '';
@@ -440,15 +441,13 @@ function renderYouTube() {
         ytTimer = setInterval(ytUpdate, 500);
     if (yt) {
         if (changed && ytReady)
-            yt.cuePlaylist({ listType: 'playlist', list: id });
+            { yt.cuePlaylist({ listType: 'playlist', list: id }); yt.setLoop(true); }
         return true;
     }
     $('songTitle').textContent = '불러오는 중…';
     $('songArtist').textContent = '';
     const create = () => { if (!yt)
-        yt = new YT.Player('ytPlayer', { width: '100%', height: '200', playerVars: { listType: 'playlist', list: ytList, playsinline: 1, rel: 0 }, events: { onReady: () => { ytReady = true; ytUpdate(); }, onStateChange: e => { if (e.data === 1)
-                        ytSkips = 0; ytUpdate(); }, onError: () => { $('songArtist').textContent = '재생할 수 없는 곡이에요'; if (ytSkips++ < 3)
-                        yt.nextVideo(); } } }); };
+        yt = new YT.Player('ytPlayer', { width: '100%', height: '200', playerVars: { listType: 'playlist', list: ytList, playsinline: 1, rel: 0 }, events: { onReady: () => { ytReady = true; yt.setLoop(true); ytUpdate(); }, onStateChange: e => { if (e.data === 1) { ytSkips = 0; ytFailed = false; } ytUpdate(); }, onError: () => { if (ytSkips++ < Math.min(3, yt.getPlaylist()?.length || 1)) ytStep(1); else { ytFailed = true; ytPending = false; $('songArtist').textContent = 'Playback unavailable'; } } } }); };
     if (window.YT?.Player)
         create();
     else {
@@ -462,41 +461,39 @@ function renderYouTube() {
     }
     return true;
 }
-// Text that does not fit its line drifts slowly from end to end.
-function floatText(el, text) {
-    let span = el.firstElementChild;
-    if (!span || span.textContent !== text) {
-        span = document.createElement('span');
-        span.textContent = text;
-        el.replaceChildren(span);
-    }
-    if (!el.clientWidth)
-        return;
-    const over = Math.ceil(span.scrollWidth - el.clientWidth);
-    const shift = over > 0 ? -over + 'px' : '';
-    if (span.dataset.shift === shift)
-        return;
-    span.dataset.shift = shift;
-    span.style.setProperty('--shift', shift);
-    span.style.setProperty('--time', Math.max(5, over / 12 + 3) + 's');
-    span.classList.toggle('floating', over > 0);
+function ytStep(delta) {
+    if (!ytReady) return;
+    const list = yt.getPlaylist() || [], i = yt.getPlaylistIndex();
+    ytPending = true; ytFailed = false;
+    if (list.length && i >= 0) yt.playVideoAt((i + delta + list.length) % list.length);
+    else if (delta > 0) yt.nextVideo(); else yt.previousVideo();
+}
+function ytMetadata(data) {
+    const title = data.title || '', artist = (data.author || '').replace(/ - Topic$/, '');
+    if (/drinks\s+or\s+coffee/i.test(title)) return ['drinks or coffee', 'ROSÉ'];
+    if (/love\s+hangover/i.test(title)) return ['Love Hangover', 'JENNIE, Dominic Fike'];
+    if (/handlebars/i.test(title)) return ['Handlebars', 'JENNIE, Dua Lipa'];
+    return [title, artist];
 }
 function ytUpdate() {
-    if (!ytList || !ytReady)
-        return;
-    const data = yt.getVideoData?.() || {}, playing = yt.getPlayerState() === 1;
-    const cover = document.querySelector('.track>span');
-    floatText($('songTitle'), data.title || '재생 버튼을 눌러 주세요');
-    if (data.title)
-        floatText($('songArtist'), (data.author || '').replace(/ - Topic$/, ''));
-    cover.style.backgroundImage = data.video_id ? `url("https://i.ytimg.com/vi/${data.video_id}/mqdefault.jpg")` : '';
-    const now = yt.getCurrentTime() || 0, total = yt.getDuration() || 0;
-    $('seek').value = total ? 100 * now / total : 0;
-    $('musicTime').textContent = fmt(now) + ' / ' + fmt(total);
+    if (!ytList || !ytReady || ytFailed) return;
+    const data = yt.getVideoData?.() || {}, state = yt.getPlayerState(), playing = state === 1;
+    const total = yt.getDuration() || 0, now = yt.getCurrentTime() || 0;
+    const ready = data.video_id && data.title && total > 0 && (state === 1 || state === 2 || state === 5);
+    if (ready && (!ytPending || data.video_id !== ytShown || playing)) {
+        const [title, artist] = ytMetadata(data);
+        $('songTitle').textContent = title; $('songTitle').title = title;
+        $('songArtist').textContent = artist; $('songArtist').title = artist;
+        document.querySelector('.track>span').style.backgroundImage = `url("https://i.ytimg.com/vi/${data.video_id}/mqdefault.jpg")`;
+        ytShown = data.video_id; ytPending = false;
+        $('seek').value = 100 * now / total;
+        $('musicTime').textContent = fmt(now) + ' / ' + fmt(total);
+    }
     $('musicCard').classList.toggle('playing', playing);
-    if ($('play').dataset.playing !== String(playing)) {
-        $('play').dataset.playing = String(playing);
-        $('play').innerHTML = playing ? '<svg class="fig-play" viewBox="0 0 14 16" aria-hidden="true"><path d="M1 0h4v16H1zM9 0h4v16H9z" fill="#111"/></svg>' : PLAY_SVG;
+    const active = playing || state === 3 || ytPending;
+    if ($('play').dataset.playing !== String(active)) {
+        $('play').dataset.playing = String(active);
+        $('play').innerHTML = active ? '<svg class="fig-play" viewBox="0 0 14 16" aria-hidden="true"><path d="M1 0h4v16H1zM9 0h4v16H9z" fill="#111"/></svg>' : PLAY_SVG;
     }
 }
 function renderMusic() { if (renderYouTube())
@@ -512,15 +509,15 @@ function loadTrack(i, play) { const tracks = config.tracks || []; $('seek').styl
     audio.play().catch(() => { $('songArtist').textContent = '재생할 수 없는 파일 또는 링크'; }); }
 $('play').onclick = () => { if (ytList) {
     if (ytReady)
-        yt.getPlayerState() === 1 ? yt.pauseVideo() : yt.playVideo();
+        (yt.getPlayerState() === 1 || yt.getPlayerState() === 3) ? (ytPending = false, yt.pauseVideo()) : (ytFailed = false, ytSkips = 0, yt.playVideo());
     return;
 } if (!(config.tracks || []).length)
     return; if (audio.paused)
     audio.play().catch(() => { $('songArtist').textContent = '재생할 수 없는 파일 또는 링크'; });
 else
     audio.pause(); };
-$('prev').onclick = () => ytList ? ytReady && yt.previousVideo() : loadTrack(current - 1, true);
-$('next').onclick = () => ytList ? ytReady && yt.nextVideo() : loadTrack(current + 1, true);
+$('prev').onclick = () => ytList ? ytStep(-1) : loadTrack(current - 1, true);
+$('next').onclick = () => ytList ? ytStep(1) : loadTrack(current + 1, true);
 audio.onended = () => loadTrack(current + 1, true);
 audio.onplay = () => { $('play').textContent = 'Ⅱ'; };
 audio.onpause = () => { $('play').innerHTML = PLAY_SVG; };
@@ -608,7 +605,7 @@ function upgradeToFigma() { if (config.ticketFlight !== undefined)
     return; const swap = (k, from, to) => { if (config[k] === from)
     config[k] = to; }; swap('title', 'i love you n me', 'i love you n me <3'); swap('name', 'GZ', '★'); swap('username', '@ username', '@ josephgyoza'); swap('bio', 'Joseph Joestar dream', 'Joseph Joestar 夢'); swap('ticketPassengers', 'JOSEPH JOESTAR & GYOZA', 'JOSEPH JOESTAR'); swap('ticketTo', 'CAI', 'ICN'); swap('ticketToCity', 'CAIRO', 'SEOUL'); swap('ticketSeats', '01A · 01B', '01A'); if (JSON.stringify(config.messages) === JSON.stringify([{ "who": "G", "text": "Joseph?" }, { "who": "J", "text": "Yes, sweetheart?" }, { "who": "G", "text": "Nothing…" }, { "who": "J", "text": "Miss me?" }, { "who": "G", "text": "…Yes." }, { "who": "J", "text": "Hehehe. I miss you too, darling. ♡" }]))
     config.messages = defaults.messages; }
-function normalize() { upgradeToFigma(); if (JSON.stringify(config.messages) === JSON.stringify([{ "who": "J", "text": "Dinner at seven, sweetheart." }, { "who": "G", "text": "Don't be late this time." }, { "who": "J", "text": "Oh, come on!" }]))
+function normalize() { if (config.messageAvatarJ === undefined) config.messageAvatarJ = config.avatarJ || ''; upgradeToFigma(); if (JSON.stringify(config.messages) === JSON.stringify([{ "who": "J", "text": "Dinner at seven, sweetheart." }, { "who": "G", "text": "Don't be late this time." }, { "who": "J", "text": "Oh, come on!" }]))
     config.messages = defaults.messages; for (const [k, v] of Object.entries(defaults))
     if (config[k] === undefined)
         config[k] = v; if (!Array.isArray(config.photos))
@@ -618,14 +615,14 @@ let photoIndex = 0;
 function renderPhotos() { const photos = config.photos || []; photoIndex = Math.min(photoIndex, Math.max(0, photos.length - 1)); $('commissionCard').hidden = !photos.length; if (photos.length)
     $('commissionImage').src = photos[photoIndex];
 else
-    $('commissionImage').removeAttribute('src'); $('photoNav').hidden = photos.length < 2; $('photoCount').textContent = `${photoIndex + 1} / ${photos.length}`; }
+    $('commissionImage').removeAttribute('src'); const credit = String(config.commissionCredits?.[photoIndex] || '').trim(); $('commissionCredit').textContent = credit ? '© ' + credit.replace(/^©\s*/, '') : ''; $('commissionCredit').hidden = !credit; $('photoNav').hidden = photos.length < 2; $('photoCount').textContent = `${photoIndex + 1} / ${photos.length}`; }
 for (const [id, delta] of [['photoPrev', -1], ['photoNext', 1]])
     $(id).onclick = () => { const n = config.photos.length; if (n) {
         photoIndex = (photoIndex + delta + n) % n;
         renderPhotos();
     } };
 function toggle(panel, k, label) { const l = document.createElement('label'); l.className = 'switch-row'; const i = document.createElement('input'); i.type = 'checkbox'; i.name = k; i.checked = !!config[k]; l.append(i, document.createTextNode(label)); panel.append(l); }
-function photoEditor(panel) { const rows = document.createElement('div'); panel.append(rows); function row(src = '') { const r = document.createElement('div'); r.className = 'photo-edit'; const input = document.createElement('input'); input.type = 'hidden'; input.className = 'photo-source'; input.value = src; r.append(input); addPicker(r, input, 'commission'); for (const [text, action] of [['↑', () => { if (r.previousElementSibling)
+function photoEditor(panel) { const rows = document.createElement('div'); panel.append(rows); function row(src = '', index = -1) { const r = document.createElement('div'); r.className = 'photo-edit'; const input = document.createElement('input'); input.type = 'hidden'; input.className = 'photo-source'; input.value = src; r.append(input); addPicker(r, input, 'commission'); const creditLabel = document.createElement('label'); creditLabel.textContent = '© 커미션 작가명'; const creditInput = document.createElement('input'); creditInput.className = 'commission-credit-input'; creditInput.placeholder = '작가명 또는 @아이디'; creditInput.value = config.commissionCredits?.[index] || ''; creditLabel.append(creditInput); r.append(creditLabel); for (const [text, action] of [['↑', () => { if (r.previousElementSibling)
             rows.insertBefore(r, r.previousElementSibling); }], ['↓', () => { if (r.nextElementSibling)
             rows.insertBefore(r.nextElementSibling, r); }], ['사진 항목 삭제', () => r.remove()]]) {
     const b = document.createElement('button');
@@ -653,7 +650,7 @@ function renderMessages() { $('messagesCard').hidden = !config.messagesVisible; 
     const a = document.createElement('span');
     a.className = 'msg-avatar';
     drawAvatarLetter(a, m.who === 'G' ? 'G' : 'J');
-    const src = config[m.who === 'G' ? 'avatarG' : 'avatarJ'];
+    const src = config[m.who === 'G' ? 'avatarG' : 'messageAvatarJ'];
     if (src) {
         a.style.backgroundImage = `url(${JSON.stringify(src)})`;
         a.style.color = 'transparent';
@@ -706,7 +703,7 @@ async function putFile(file) { if (window.DREAM_PREVIEW_CONFIG && isAdmin)
     throw error; return cloud.storage.from('dream-media').getPublicUrl(path).data.publicUrl; }
 async function uploadMedia(next) { const cache = new Map(); async function convert(v) { if (typeof v !== 'string' || !v.startsWith('data:image/'))
     return v; if (!cache.has(v))
-    cache.set(v, putFile(await (await fetch(v)).blob())); return cache.get(v); } for (const k of ['banner', 'bannerMobile', 'bannerSource', 'avatarJ', 'avatarG', 'commission'])
+    cache.set(v, putFile(await (await fetch(v)).blob())); return cache.get(v); } for (const k of ['banner', 'bannerMobile', 'bannerSource', 'avatarJ', 'messageAvatarJ', 'avatarG', 'commission'])
     next[k] = await convert(next[k]); next.photos = await Promise.all(next.photos.map(convert)); return next; }
 const typoMQ = matchMedia('(max-width:600px)');
 function typoSettings(kind, mobile, source = config) { const textKey = kind === 'title' ? 'title' : 'logoText'; return { text: (mobile ? source[textKey + 'Mobile'] : null) || source[textKey] || '', font: (mobile ? source[kind + 'FontMobile'] : null) || source[kind + 'Font'] || 'system' }; }

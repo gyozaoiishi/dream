@@ -1491,3 +1491,14 @@ header nav button, html[data-mobile-screen=info] header nav button {font-size: 1
     display: inline;
   }
 }
+
+/* Music metadata and login actions */
+#musicCard.yt #songTitle,#musicCard.yt #songArtist {display:block; min-width:0; text-align:left; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}
+#musicCard.yt .floating {animation:none;transform:none;}
+#authDialog .auth-actions {display:flex;align-items:center;gap:24px;margin-top:16px;}
+#authDialog .auth-actions button {border:0;background:transparent;padding:6px 0;font:500 12px var(--nimbus);border-radius:0;}
+#authDialog .auth-actions button:hover {color:#777;}
+
+/* Commission attribution, independent of gallery navigation. */
+#commissionCredit { text-align:center; margin-top:12px; color:#777; font: 10px/1.5 var(--nimbus); overflow-wrap:anywhere; }
+@media(max-width:600px) { #commissionCredit { font-size:11px; } }
