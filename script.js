@@ -16,7 +16,7 @@ else {
     e.style.color = config[source] ? 'transparent' : '';
 } renderPhotos(); renderTicket(); $("travelWrap").hidden = !config.ticketVisible; renderMessages(); renderInfo(); renderMusic(); day(); }
 function updateBanner() { const e = $('banner'); const source = (window.matchMedia('(max-width:600px)').matches && config.bannerMobile) || config.banner || config.bannerMobile; e.style.backgroundImage = source ? 'url(' + JSON.stringify(source) + ')' : ''; e.style.color = source ? 'transparent' : ''; e.classList.toggle('banner-gray', !!config.bannerGray); }
-function day() { const now = new Date(), a = new Date(config.start + 'T00:00:00'); const n = Math.round((Date.UTC(now.getFullYear(), now.getMonth(), now.getDate()) - Date.UTC(a.getFullYear(), a.getMonth(), a.getDate())) / 86400000); drawDday(n); const since = 'since ' + (config.start || '').replaceAll('-', '.'); $('date').setAttribute('aria-label', since); if (config.start === '2026-11-01')
+function day() { const now = new Date(Date.now() + 9 * 3600000); const a = new Date(config.start + 'T00:00:00Z'); const elapsed = Math.round((Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate()) - a.getTime()) / 86400000); const n = elapsed >= 0 ? elapsed + 1 : elapsed; drawDday(n); const since = 'since ' + (config.start || '').replaceAll('-', '.'); $('date').setAttribute('aria-label', since); if (config.start === '2026-11-01')
     $('date').innerHTML = '<img class="fig-since" src="since-date.svg" alt="">';
 else
     $('date').textContent = since; celebrate(now, a, n); }
@@ -684,8 +684,8 @@ function messageEditor(panel) { toggle(panel, 'messagesVisible', '문자 메시�
 let bubbleTimer, anniversaryText = '', clicks = 0, lastClick = 0;
 function bubble(text) { clearTimeout(bubbleTimer); $('bubble').textContent = text; $('bubble').hidden = !text; bubbleTimer = setTimeout(() => { $('bubble').textContent = anniversaryText; $('bubble').hidden = !anniversaryText; }, 4000); }
 function celebrate(now, a, n) { let text = ''; if (config.anniversary && n > 0) {
-    const years = now.getFullYear() - a.getFullYear();
-    if (years > 0 && now.getMonth() === a.getMonth() && now.getDate() === a.getDate())
+    const years = now.getUTCFullYear() - a.getUTCFullYear();
+    if (years > 0 && now.getUTCMonth() === a.getUTCMonth() && now.getUTCDate() === a.getUTCDate())
         text = years === 1 ? 'One whole year together! Happy anniversary, darling!' : `${years} years together! Still got it, don't I?`;
     else if (n % 100 === 0)
         text = n === 100 ? 'Oh my God! 100 days already?!' : `${n} days together! Not bad, eh?`;
@@ -838,3 +838,8 @@ if (document.fonts) {
     document.fonts.addEventListener?.('loadingdone', renderTypography);
 }
 init();
+
+function refreshDayOnReturn() { if (config && config.start) day(); }
+window.addEventListener('pageshow', refreshDayOnReturn);
+window.addEventListener('focus', refreshDayOnReturn);
+document.addEventListener('visibilitychange', () => { if (!document.hidden) refreshDayOnReturn(); });
