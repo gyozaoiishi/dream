@@ -1504,3 +1504,9 @@ header nav button, html[data-mobile-screen=info] header nav button {font-size: 1
 #musicCard.yt #songTitle>span,#musicCard.yt #songArtist>span {white-space:nowrap;width:max-content;max-width:none;}
 #musicCard.yt #songTitle:has(.floating),#musicCard.yt #songArtist:has(.floating) {text-overflow:clip;}
 @media(prefers-reduced-motion:reduce){#musicCard.yt #songTitle>span,#musicCard.yt #songArtist>span{display:inline;width:auto;} #musicCard.yt #songTitle:has(.floating),#musicCard.yt #songArtist:has(.floating){text-overflow:ellipsis;}}
+
+/* Compact navigation icons and reference-matched selection highlight. */
+.nav a, .mobile-index a { position: relative; isolation: isolate; }
+.nav a svg, .mobile-index svg { width: 16px; height: 16px; }
+.nav a[aria-current=page], .mobile-index a[aria-current=page] { background: transparent; }
+.nav a[aria-current=page]::before, .mobile-index a[aria-current=page]::before { content: ""; position: absolute; inset: 4px 6px; border-radius: 5px; background: #f2f2f2; z-index: -1; pointer-events: none; }
