@@ -501,6 +501,7 @@ function ytMetadata(data) {
     if (/drinks\s+or\s+coffee/i.test(title)) return ['drinks or coffee', 'ROSÉ'];
     if (/love\s+hangover/i.test(title)) return ['Love Hangover', 'JENNIE, Dominic Fike'];
     if (/handlebars/i.test(title)) return ['Handlebars', 'JENNIE, Dua Lipa'];
+    if (/walk\s+like\s+an\s+egyptian/i.test(title)) return ['Walk Like an Egyptian', 'The Bangles'];
     return [title, artist];
 }
 function floatText(el, text) {

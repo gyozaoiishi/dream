@@ -1612,3 +1612,6 @@ img.dream-inline-emoji {
 
 /* Keep the same banner-to-title gap on the Notice tab (PC). */
 @media(min-width:768px){html[data-mobile-screen=info] header{margin-top:12px}}
+
+/* Reserve the artist line so the title does not move when playback starts. */
+#musicCard.yt #songArtist{display:block;min-height:1.5em;line-height:1.5}
