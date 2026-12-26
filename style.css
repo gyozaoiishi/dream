@@ -1523,7 +1523,7 @@ header nav button, html[data-mobile-screen=info] header nav button {font-size: 1
 }
 button.person-avatar {touch-action:manipulation; user-select:none; -webkit-user-select:none; -webkit-tap-highlight-color:transparent;}
 .person-details {flex:1; min-width:0;}
-.person-details strong {display:block; font-size:13px; line-height:1.25; font-weight:700;}
+.person-details strong {display:block; overflow-wrap:anywhere; font-size:13px; line-height:1.25; font-weight:700;}
 .person-details small {font-size:10px; line-height:1.35; color:#777; overflow-wrap:anywhere; white-space:pre-wrap; min-height:13.5px; margin-top:4px;}
 #josephBubble {
   position:absolute; z-index:6; bottom:calc(100% + 5px); left:8px; right:8px;
@@ -1539,4 +1539,19 @@ button.person-avatar {touch-action:manipulation; user-select:none; -webkit-user-
   .person-avatar {flex-basis:44px; width:44px; height:44px; font-size:14px;}
   .person-details strong {font-size:14px;}
   .person-details small {font-size:11px; min-height:15px;}
+}
+
+/* Uniform dumpling emoji asset across operating systems. */
+img.dream-inline-emoji {
+  display:inline-block;
+  width:1.15em;
+  height:1.15em;
+  max-width:none;
+  object-fit:contain;
+  vertical-align:-.18em;
+  border:0;
+  border-radius:0;
+  padding:0;
+  margin:0;
+  background:transparent;
 }
