@@ -1590,3 +1590,22 @@ img.dream-inline-emoji {
   margin:0;
   font-synthesis:none;
 }
+
+/* Tiny reference-size ellipsis; independent of heading font and viewport. */
+#musicCard h3 .music-title-dots {
+  display:inline-flex;
+  align-items:center;
+  width:10px;
+  height:4px;
+  flex:0 0 10px;
+  color:#111;
+}
+#musicCard h3 .music-title-dots::before {
+  content:"";
+  display:block;
+  width:2px;
+  height:2px;
+  border-radius:50%;
+  background:currentColor;
+  box-shadow:4px 0 0 currentColor,8px 0 0 currentColor;
+}
