@@ -6,10 +6,10 @@
   --theme-ink: #111;
   --theme-muted: #777;
   --theme-soft: #eee;
-  --nimbus: DreamSans,DreamKorean,Arial,sans-serif;
+  --nimbus: "Dream Pretendard",system-ui,sans-serif;
   --inter: var(--nimbus);
   --dream-font: var(--nimbus);
-  --noto: "Noto Sans KR",DreamKorean,var(--nimbus);
+  --noto: var(--nimbus);
 }
 * {
   box-sizing: border-box;
@@ -1525,14 +1525,21 @@ button.person-avatar {touch-action:manipulation; user-select:none; -webkit-user-
 .person-details {flex:1; min-width:0;}
 .person-details strong {display:block; overflow-wrap:anywhere; font-size:13px; line-height:1.25; font-weight:700;}
 .person-details small {font-size:10px; line-height:1.35; color:#777; overflow-wrap:anywhere; white-space:pre-wrap; min-height:13.5px; margin-top:4px;}
+@font-face {
+  font-family:"Dream Pretendard"; src:url("./PretendardVariable.woff2") format("woff2");
+  font-style:normal; font-weight:45 930; font-display:swap;
+}
+#josephProfile { touch-action:manipulation; cursor:pointer; -webkit-tap-highlight-color:transparent; }
 #josephBubble {
-  position:absolute; z-index:6; bottom:calc(100% + 5px); left:8px; right:8px;
-  background:#222; color:#fff; padding:10px; border-radius:5px;
-  font-size:11px; line-height:1.4;
+  position:absolute; z-index:6; bottom:calc(100% + 4px); left:12px; right:auto;
+  width:max-content; max-width:calc(100% - 24px); box-sizing:border-box;
+  background:#222; color:#fff; padding:7px 10px; border-radius:6px;
+  font:700 13px/1.25 "Dream Pretendard",var(--nimbus); white-space:normal;
+  overflow-wrap:anywhere; pointer-events:none;
 }
 #josephBubble::after {
-  content:""; position:absolute; top:100%; left:22px;
-  border:7px solid transparent; border-top-color:#222;
+  content:""; position:absolute; top:100%; left:20px;
+  border:5px solid transparent; border-top-color:#222;
 }
 @media(max-width:600px) {
   .person-card {min-height:78px; padding:16px 21px; gap:12px;}
@@ -1554,4 +1561,32 @@ img.dream-inline-emoji {
   padding:0;
   margin:0;
   background:transparent;
+}
+
+
+/* Mobile account controls: use the Home tab's original 10px styling everywhere. */
+@media(max-width:600px) {
+  html[data-mobile-screen] header nav button {
+    font-family:var(--inter);
+    font-size:10px;
+    font-weight:400;
+    line-height:normal;
+    height:26px;
+    color:#cbcbcb;
+  }
+}
+
+/* A shared font and centered content for both empty profile-photo placeholders. */
+#josephProfile .person-avatar,
+#gyozaProfile .person-avatar {
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  font-family:"Dream Pretendard",var(--nimbus);
+  font-weight:700;
+  line-height:1;
+  padding:0;
+  margin:0;
+  font-synthesis:none;
 }

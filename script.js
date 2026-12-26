@@ -713,21 +713,34 @@ function celebrate(now, a, n) { let text = ''; if (config.anniversary && n > 0) 
     anniversaryText = text;
     bubble(text);
 } }
-function clickJoseph() { if (!config.easter)
-    return; const now = Date.now(); clicks = now - lastClick < 900 ? clicks + 1 : 1; lastClick = now; if (clicks === 3) {
-    clicks = 0;
-    showJosephEasterEgg();
-} }
+function clickJoseph() {
+    if (!config.easter) { clicks = 0; lastClick = 0; return; }
+    const now = Date.now();
+    clicks = now - lastClick <= 1800 ? clicks + 1 : 1;
+    lastClick = now;
+    if (clicks >= 3) { clicks = 0; lastClick = 0; showJosephEasterEgg(); }
+}
 let josephBubbleTimer;
 function showJosephEasterEgg() {
     const el = $('josephBubble');
     clearTimeout(josephBubbleTimer);
     el.textContent = 'OH MY GOD!';
     el.hidden = false;
-    josephBubbleTimer = setTimeout(() => { el.hidden = true; el.textContent = ''; }, 4000);
+    josephBubbleTimer = setTimeout(() => { el.hidden = true; el.textContent = ''; }, 3000);
 }
-// Native button activation handles mouse, touch, Enter and Space once each.
-$('avatarJ').onclick = clickJoseph;
+// The whole Joseph card is the touch target. The avatar button's native
+// keyboard/mouse/touch click bubbles to this single handler.
+$('josephProfile').onclick = clickJoseph;
+// Load the font when the user enters the message screen, not on every tap.
+function warmJosephFont() {
+    if (document.fonts && (!mobileViewport.matches || document.documentElement.dataset.mobileScreen === 'messages'))
+        document.fonts.load('700 13px "Dream Pretendard"').catch(() => {});
+}
+warmJosephFont();
+window.addEventListener('hashchange', warmJosephFont);
+window.addEventListener('popstate', warmJosephFont);
+document.querySelectorAll('[data-mobile-tab]').forEach(link => link.addEventListener('click', warmJosephFont));
+
 function ticketEditor(panel) { const h = document.createElement('h3'); h.textContent = 'Boarding pass'; panel.append(h); toggle(panel, 'ticketVisible', '항공권 표시'); }
 function renderTicket() { $('ticketCard').hidden = !config.ticketVisible; }
 let cloud = null, isAdmin = false;
@@ -763,7 +776,7 @@ function vectorMetrics(text, font) { const f = WORDMARK_GLYPHS[font]; if (!f || 
     }
     x += w;
 } maxX = Math.max(maxX, x); return { parts, x: minX, y: Number.isFinite(minY) ? minY : 0, w: Math.max(1, maxX - minX), h: Math.max(1, maxY - minY || 1), em: f.em }; }
-function textWidth(text, font, size, family = 'Inter, DreamSans, sans-serif') { const m = vectorMetrics(text, font); if (m)
+function textWidth(text, font, size, family = '"Dream Pretendard", system-ui, sans-serif') { const m = vectorMetrics(text, font); if (m)
     return m.w / m.em * size; const c = document.createElement('canvas').getContext('2d'); c.font = `700 ${size}px ${family}`; return c.measureText(text).width; }
 function drawTypography(el, text, font, size, width) { el.replaceChildren(); el.dataset.typoFont = font; el.setAttribute('aria-label', text); const m = vectorMetrics(text, font); const fit = Math.min(size, (width - (font === 'pinyon' ? 12 : 4)) / Math.max(1, textWidth(text, font, 1, getComputedStyle(el).fontFamily))); if (m && m.parts.length) {
     const ns = 'http://www.w3.org/2000/svg', svg = document.createElementNS(ns, 'svg');
@@ -832,7 +845,7 @@ function typographyEditor(panel, kind) { const textKey = kind === 'title' ? 'tit
         input.placeholder = '비워 두면 PC 문구 사용';
     const select = document.createElement('select');
     select.name = kind + 'Font' + suffix;
-    for (const [v, t] of [['system', '기본 서체'], ['pinyon', 'Pinyon Script'], ['regular', '느좋체 R'], ['bold', '느좋체 B']])
+    for (const [v, t] of [['system', '기본 서체 (Pretendard)'], ['pinyon', 'Pinyon Script'], ['regular', '느좋체 R'], ['bold', '느좋체 B']])
         select.add(new Option(t, v));
     select.value = config[select.name] || 'system';
     const preview = document.createElement('div');
