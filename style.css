@@ -1609,3 +1609,6 @@ img.dream-inline-emoji {
   background:currentColor;
   box-shadow:4px 0 0 currentColor,8px 0 0 currentColor;
 }
+
+/* Keep the same banner-to-title gap on the Notice tab (PC). */
+@media(min-width:768px){html[data-mobile-screen=info] header{margin-top:12px}}
