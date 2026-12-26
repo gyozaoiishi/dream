@@ -2,7 +2,7 @@ const $ = id => document.getElementById(id);
 const PLAY_SVG = '<img class="fig-play" src="play-icon.svg" alt="">';
 let config = {};
 const key = 'gz-dream-v7';
-const labels = { title: '사이트 제목', name: '이름', username: '아이디', bio: '소개', type: '드림 유형', interaction: '교류', before: '팔로우 전', statusJ: '죠셉 상태 메시지', statusG: '교자 상태 메시지', memoAuthor: '메모 작성자', photoCredit: '사진 크레딧', memo: '메모', start: '시작 날짜', banner: '배너 이미지 경로', avatarJ: '메인 프로필 사진 경로', messageAvatarJ: '메시지 J 아바타 사진 경로', avatarG: '메시지 G 아바타 사진 경로', commission: '대표 커미션 이미지', ytPlaylist: '유튜브뮤직 플레이리스트 링크 (비우면 아래 음악 파일 사용)' };
+const labels = { title: '사이트 제목', name: '이름', username: '아이디', bio: '소개', type: '드림 유형', interaction: '교류', before: '팔로우 전', statusJ: '죠셉 상태 메시지', statusG: '교자 상태 메시지', memoAuthor: '메모 작성자', photoCredit: '사진 크레딧', memo: '메모', start: '시작 날짜', banner: '배너 이미지 경로', avatarJ: '메인 프로필 사진 경로', messageAvatarJ: '죠셉 프로필 및 메시지 아바타 사진 경로', avatarG: '교자 프로필 및 메시지 아바타 사진 경로', commission: '대표 커미션 이미지', ytPlaylist: '유튜브뮤직 플레이리스트 링크 (비우면 아래 음악 파일 사용)' };
 function apply() { document.querySelectorAll('[data-key]').forEach(e => { const v = config[e.dataset.key] || ''; if (e.dataset.key === 'name' && v === '★') {
     e.innerHTML = '<img class="fig-star" src="profile-star.svg" alt="">';
     e.setAttribute('aria-label', v);
@@ -10,7 +10,7 @@ function apply() { document.querySelectorAll('[data-key]').forEach(e => { const 
 else {
     e.textContent = v;
     e.removeAttribute('aria-label');
-} }); document.title = config.title; renderTypography(); updateBanner(); for (const [id, source] of Object.entries({ avatarJ: 'avatarJ' })) {
+} }); document.title = config.title; renderTypography(); updateBanner(); for (const [id, source] of Object.entries({ mainAvatar: 'avatarJ', avatarJ: 'messageAvatarJ', avatarG: 'avatarG' })) {
     const e = $(id);
     e.style.backgroundImage = config[source] ? `url(${JSON.stringify(config[source])})` : '';
     e.style.color = config[source] ? 'transparent' : '';
@@ -113,7 +113,7 @@ function renderInfo() { const box = $('infoItems'); box.replaceChildren(); for (
     d.append(t, p);
     box.append(d);
 } }
-const groups = [['General', '사이트 제목과 최상단 배너', ['title', 'banner']], ['Home', '대표 커미션 및 항공권', []], ['Info', '공지 페이지의 토글 제목과 본문', []], ['Profile', '프로필 및 메시지 아바타', ['name', 'username', 'bio', 'avatarJ', 'messageAvatarJ', 'avatarG']], ['D-day', '기념일 계산에 사용하는 시작 날짜', ['start']], ['Music', '음악 재생 목록 설정', ['ytPlaylist']]];
+const groups = [['General', '사이트 제목과 최상단 배너', ['title', 'banner']], ['Home', '대표 커미션 및 항공권', []], ['Info', '공지 페이지의 토글 제목과 본문', []], ['Profile', '프로필 및 메시지 아바타', ['name', 'username', 'bio', 'avatarJ', 'messageAvatarJ', 'statusJ', 'avatarG', 'statusG']], ['D-day', '기념일 계산에 사용하는 시작 날짜', ['start']], ['Music', '음악 재생 목록 설정', ['ytPlaylist']]];
 $('edit').onclick = () => { if (!isAdmin)
     return; const fields = $('fields'); fields.replaceChildren(); const nav = document.createElement('div'); nav.className = 'edit-tabs'; const panels = document.createElement('div'); panels.className = 'edit-panels'; fields.append(nav, panels); groups.forEach(([name, hint, keys], i) => { const button = document.createElement('button'); button.type = 'button'; button.textContent = name; const panel = document.createElement('div'); panel.className = 'edit-panel'; panel.hidden = i !== 0; button.classList.toggle('active', i === 0); button.onclick = () => { [...panels.children].forEach(p => p.hidden = p !== panel); [...nav.children].forEach(b => b.classList.toggle('active', b === button)); }; nav.append(button); panels.append(panel); const h = document.createElement('h3'); h.textContent = name; const desc = document.createElement('p'); desc.className = 'edit-hint'; desc.textContent = hint; panel.append(h, desc); for (const k of keys) {
     const l = document.createElement('label');
@@ -619,12 +619,12 @@ tab();
 if (document.fonts)
     document.fonts.ready.then(() => { if (config.ticketVisible !== undefined)
         tab(); });
-const defaults = { ytPlaylist: 'https://music.youtube.com/playlist?list=PLK1f3u7tDrtg', logoText: "i trip and fall in love", logoTextMobile: "", logoFont: "pinyon", logoFontMobile: "pinyon", titleMobile: "", titleFont: "system", titleFontMobile: "system", ticketVisible: true, cameraVisible: true, ticketPassengers: "JOSEPH JOESTAR", ticketFrom: "JFK", ticketTo: "ICN", ticketFromCity: "NEW YORK", ticketToCity: "SEOUL", ticketSeats: "01A", ticketFlight: "JG1101", ticketTime: "09:27", ticketGate: "O67", ticketCabin: "FIRST", hermit: true, hermitMotion: true, creditVisible: true, hermitColor: '#78608f', photoCredit: 'Photo by Hermit Purple.', statusJ: "Still got it, don't I?", statusG: '...Unfortunately, yes.', memoAuthor: '— Joseph', anniversary: true, easter: true, messagesVisible: true, messages: [{ "who": "G", "text": "Joseph?" }, { "who": "J", "text": "Yes, dear?" }, { "who": "G", "text": "Nothing…" }, { "who": "J", "text": "Miss me?" }, { "who": "G", "text": "…Yes." }, { "who": "J", "text": "Well... I might just believe you." }] };
+const defaults = { ytPlaylist: 'https://music.youtube.com/playlist?list=PLK1f3u7tDrtg', logoText: "i trip and fall in love", logoTextMobile: "", logoFont: "pinyon", logoFontMobile: "pinyon", titleMobile: "", titleFont: "system", titleFontMobile: "system", ticketVisible: true, cameraVisible: true, ticketPassengers: "JOSEPH JOESTAR", ticketFrom: "JFK", ticketTo: "ICN", ticketFromCity: "NEW YORK", ticketToCity: "SEOUL", ticketSeats: "01A", ticketFlight: "JG1101", ticketTime: "09:27", ticketGate: "O67", ticketCabin: "FIRST", hermit: true, hermitMotion: true, creditVisible: true, hermitColor: '#78608f', photoCredit: 'Photo by Hermit Purple.', statusJ: '', statusG: '', memoAuthor: '— Joseph', anniversary: true, easter: true, messagesVisible: true, messages: [{ "who": "G", "text": "Joseph?" }, { "who": "J", "text": "Yes, dear?" }, { "who": "G", "text": "Nothing…" }, { "who": "J", "text": "Miss me?" }, { "who": "G", "text": "…Yes." }, { "who": "J", "text": "Well... I might just believe you." }] };
 function upgradeToFigma() { if (config.ticketFlight !== undefined)
     return; const swap = (k, from, to) => { if (config[k] === from)
     config[k] = to; }; swap('title', 'i love you n me', 'i love you n me <3'); swap('name', 'GZ', '★'); swap('username', '@ username', '@ josephgyoza'); swap('bio', 'Joseph Joestar dream', 'Joseph Joestar 夢'); swap('ticketPassengers', 'JOSEPH JOESTAR & GYOZA', 'JOSEPH JOESTAR'); swap('ticketTo', 'CAI', 'ICN'); swap('ticketToCity', 'CAIRO', 'SEOUL'); swap('ticketSeats', '01A · 01B', '01A'); if (JSON.stringify(config.messages) === JSON.stringify([{ "who": "G", "text": "Joseph?" }, { "who": "J", "text": "Yes, sweetheart?" }, { "who": "G", "text": "Nothing…" }, { "who": "J", "text": "Miss me?" }, { "who": "G", "text": "…Yes." }, { "who": "J", "text": "Hehehe. I miss you too, darling. ♡" }]))
     config.messages = defaults.messages; }
-function normalize() { if (config.messageAvatarJ === undefined) config.messageAvatarJ = config.avatarJ || ''; upgradeToFigma(); if (JSON.stringify(config.messages) === JSON.stringify([{ "who": "J", "text": "Dinner at seven, sweetheart." }, { "who": "G", "text": "Don't be late this time." }, { "who": "J", "text": "Oh, come on!" }]))
+function normalize() { if (config.profileCardsVersion !== 1) { config.statusJ = ''; config.statusG = ''; config.profileCardsVersion = 1; } if (config.messageAvatarJ === undefined) config.messageAvatarJ = config.avatarJ || ''; upgradeToFigma(); if (JSON.stringify(config.messages) === JSON.stringify([{ "who": "J", "text": "Dinner at seven, sweetheart." }, { "who": "G", "text": "Don't be late this time." }, { "who": "J", "text": "Oh, come on!" }]))
     config.messages = defaults.messages; for (const [k, v] of Object.entries(defaults))
     if (config[k] === undefined)
         config[k] = v; if (!Array.isArray(config.photos))
@@ -696,13 +696,18 @@ function celebrate(now, a, n) { let text = ''; if (config.anniversary && n > 0) 
 function clickJoseph() { if (!config.easter)
     return; const now = Date.now(); clicks = now - lastClick < 900 ? clicks + 1 : 1; lastClick = now; if (clicks === 3) {
     clicks = 0;
-    bubble('OH MY GOD!');
+    showJosephEasterEgg();
 } }
+let josephBubbleTimer;
+function showJosephEasterEgg() {
+    const el = $('josephBubble');
+    clearTimeout(josephBubbleTimer);
+    el.textContent = 'OH MY GOD!';
+    el.hidden = false;
+    josephBubbleTimer = setTimeout(() => { el.hidden = true; el.textContent = ''; }, 4000);
+}
+// Native button activation handles mouse, touch, Enter and Space once each.
 $('avatarJ').onclick = clickJoseph;
-$('avatarJ').onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') {
-    e.preventDefault();
-    clickJoseph();
-} };
 function ticketEditor(panel) { const h = document.createElement('h3'); h.textContent = 'Boarding pass'; panel.append(h); toggle(panel, 'ticketVisible', '항공권 표시'); }
 function renderTicket() { $('ticketCard').hidden = !config.ticketVisible; }
 let cloud = null, isAdmin = false;

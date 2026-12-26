@@ -245,7 +245,7 @@ html[data-mobile-screen=info] header nav button {
   margin: 0;
   display: flex;
 }
-#avatarJ {
+#mainAvatar {
   width: 60px;
   height: 60px;
   border: 1px solid #ddd;
@@ -253,10 +253,9 @@ html[data-mobile-screen=info] header nav button {
   display: grid;
   place-items: center;
   background: #fff center/cover;
-  cursor: pointer;
   color: #111;
 }
-#avatarJ .avatar-letter {
+#mainAvatar .avatar-letter {
   width: 11.69px;
   height: 9.49px;
   display: block;
@@ -1510,3 +1509,34 @@ header nav button, html[data-mobile-screen=info] header nav button {font-size: 1
 .nav a svg, .mobile-index svg { width: 16px; height: 16px; }
 .nav a[aria-current=page], .mobile-index a[aria-current=page] { background: transparent; }
 .nav a[aria-current=page]::before, .mobile-index a[aria-current=page]::before { content: ""; position: absolute; inset: 4px 6px; border-radius: 5px; background: #f2f2f2; z-index: -1; pointer-events: none; }
+
+
+/* Restored Joseph and Gyoza profile cards, positioned before Messages. */
+.person-card {
+  display:flex; align-items:center; gap:12px; position:relative;
+  min-height:73px; padding:16px; font-family:var(--nimbus);
+}
+.person-avatar {
+  display:grid; place-items:center; flex:0 0 40px; width:40px; height:40px;
+  border:1px solid #ddd; border-radius:50%; background:#fff center/cover no-repeat;
+  padding:0; font:700 13px/1 var(--nimbus); color:#111;
+}
+button.person-avatar {touch-action:manipulation; user-select:none; -webkit-user-select:none; -webkit-tap-highlight-color:transparent;}
+.person-details {flex:1; min-width:0;}
+.person-details strong {display:block; font-size:13px; line-height:1.25; font-weight:700;}
+.person-details small {font-size:10px; line-height:1.35; color:#777; overflow-wrap:anywhere; white-space:pre-wrap; min-height:13.5px; margin-top:4px;}
+#josephBubble {
+  position:absolute; z-index:6; bottom:calc(100% + 5px); left:8px; right:8px;
+  background:#222; color:#fff; padding:10px; border-radius:5px;
+  font-size:11px; line-height:1.4;
+}
+#josephBubble::after {
+  content:""; position:absolute; top:100%; left:22px;
+  border:7px solid transparent; border-top-color:#222;
+}
+@media(max-width:600px) {
+  .person-card {min-height:78px; padding:16px 21px; gap:12px;}
+  .person-avatar {flex-basis:44px; width:44px; height:44px; font-size:14px;}
+  .person-details strong {font-size:14px;}
+  .person-details small {font-size:11px; min-height:15px;}
+}
