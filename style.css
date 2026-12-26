@@ -1615,3 +1615,12 @@ img.dream-inline-emoji {
 
 /* Reserve the artist line so the title does not move when playback starts. */
 #musicCard.yt #songArtist{display:block;min-height:1.5em;line-height:1.5}
+
+/* The slash sits at the exact middle of the bar; only the elapsed time changes. */
+#musicCard #musicTime{display:grid;grid-template-columns:1fr auto 1fr;column-gap:.35em}
+#musicTime span:first-child{text-align:right}
+#musicTime span:last-child{text-align:left}
+
+/* Wider spacing for the since line; same lettering as before. */
+.fig-since{width:102.8px}
+#date{letter-spacing:1.2px}
