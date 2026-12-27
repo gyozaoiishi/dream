@@ -34,10 +34,10 @@ else {
     const e = $(id);
     e.style.backgroundImage = config[source] ? `url(${JSON.stringify(config[source])})` : '';
     e.style.color = config[source] ? 'transparent' : '';
-} for (const [id, card, name, fallback] of [['avatarJ', 'josephProfile', config.nameJ, 'Joseph'], ['avatarG', 'gyozaProfile', config.nameG, 'Gyoza']]) { $(id).setAttribute('aria-label', name || fallback); $(card).setAttribute('aria-label', name || fallback); } renderPhotos(); renderTicket(); $("travelWrap").hidden = !config.ticketVisible; renderMessages(); renderInfo(); renderMusic(); day(); }
+} for (const [id, card, name, fallback] of [['avatarJ', 'josephProfile', config.nameJ, 'Joseph'], ['avatarG', 'gyozaProfile', config.nameG, 'Gyoza']]) { $(id).setAttribute('aria-label', name || fallback); $(card).setAttribute('aria-label', name || fallback); } renderPhotos(); renderArchive(); renderTicket(); $("travelWrap").hidden = !config.ticketVisible; renderMessages(); renderInfo(); renderMusic(); day(); }
 function updateBanner() { const e = $('banner'); const source = (window.matchMedia('(max-width:600px)').matches && config.bannerMobile) || config.banner || config.bannerMobile; e.style.backgroundImage = source ? 'url(' + JSON.stringify(source) + ')' : ''; e.style.color = source ? 'transparent' : ''; e.classList.toggle('banner-gray', !!config.bannerGray); }
 function day() { const now = new Date(Date.now() + 9 * 3600000); const a = new Date(config.start + 'T00:00:00Z'); const elapsed = Math.round((Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate()) - a.getTime()) / 86400000); const n = elapsed >= 0 ? elapsed + 1 : elapsed; drawDday(n); const since = 'since ' + (config.start || '').replaceAll('-', '.'); $('date').setAttribute('aria-label', since); if (config.start === '2026-11-01')
-    $('date').innerHTML = '<img class="fig-since" src="since-date.svg?v=2" alt="">';
+    $('date').innerHTML = '<img class="fig-since" src="since-date.svg" alt="">';
 else
     $('date').textContent = since; celebrate(now, a, n); }
 const FIG_DAY_GLYPHS = { "D": ["M73 0V1448H383Q513 1448 607.5 1361.5Q702 1275 753.0 1112.0Q804 949 804 726Q804 501 753.0 337.5Q702 174 606.5 87.0Q511 0 379 0ZM372 258Q498 258 561.0 372.0Q624 486 624 726Q624 964 561.0 1077.0Q498 1190 373 1190H253V258Z", 862], "+": ["M326 454H102V704H326V1078H476V704H701V454H476V80H326Z", 803], "0": ["M56 724Q56 959 98.0 1126.0Q140 1293 218.5 1380.5Q297 1468 405 1468Q513 1468 591.5 1380.5Q670 1293 712.0 1125.5Q754 958 754 724Q754 488 712.0 321.0Q670 154 592.0 67.0Q514 -20 405 -20Q297 -20 218.5 67.5Q140 155 98.0 322.0Q56 489 56 724ZM570 714Q570 963 526.5 1092.5Q483 1222 405 1222Q327 1222 284.0 1092.5Q241 963 241 714Q241 554 261.0 445.0Q281 336 318.0 282.0Q355 228 405 228Q456 228 492.5 282.0Q529 336 549.5 445.0Q570 554 570 714Z", 810], "1": ["M443 0H262V1162H257L58 954V1220L273 1448H443Z", 576], "2": ["M67 218 379 696Q425 770 450.5 819.0Q476 868 490.0 916.5Q504 965 504 1020Q504 1083 486.5 1130.0Q469 1177 437.5 1202.5Q406 1228 366 1228Q305 1228 268.5 1167.5Q232 1107 232 1004H60Q59 1144 98.0 1249.0Q137 1354 207.0 1411.0Q277 1468 368 1468Q460 1468 530.5 1413.5Q601 1359 639.5 1262.0Q678 1165 678 1040Q678 955 658.0 876.5Q638 798 589.5 701.5Q541 605 451 470L319 256V248H690V0H68Z", 750], "3": ["M59 408H241Q243 355 263.0 314.0Q283 273 316.5 250.5Q350 228 391 228Q434 228 468.0 253.5Q502 279 521.0 324.0Q540 369 539 426Q540 485 519.5 531.0Q499 577 462.0 602.5Q425 628 375 628H294V850H375Q417 850 450.0 874.0Q483 898 501.5 942.0Q520 986 520 1042Q520 1097 504.0 1139.0Q488 1181 459.0 1204.5Q430 1228 393 1228Q354 1228 322.0 1205.5Q290 1183 270.5 1141.5Q251 1100 250 1046H77Q78 1169 119.5 1265.0Q161 1361 232.5 1414.5Q304 1468 393 1468Q481 1468 550.0 1414.5Q619 1361 656.5 1267.5Q694 1174 694 1060Q694 981 673.5 916.5Q653 852 615.5 810.0Q578 768 529 754V742Q592 729 636.5 684.0Q681 639 704.0 567.5Q727 496 726 406Q727 284 683.5 186.5Q640 89 563.5 34.5Q487 -20 390 -20Q296 -20 221.5 34.5Q147 89 104.0 186.5Q61 284 59 408Z", 785], "4": ["M54 494 421 1448H648V498H758V256H648V0H476V256H54ZM479 498V1118H470L236 510V498Z", 807], "5": ["M71 408H246Q248 352 267.0 309.0Q286 266 318.0 242.0Q350 218 388 218Q432 218 467.0 250.5Q502 283 521.5 341.5Q541 400 541 474Q541 550 521.5 609.0Q502 668 466.0 701.5Q430 735 385 736Q288 736 249 614H85L132 1448H667V1202H281L257 836H264Q289 891 335.5 924.5Q382 958 438 958Q517 958 580.5 897.0Q644 836 680.5 727.5Q717 619 717 482Q717 337 675.5 223.0Q634 109 559.0 44.5Q484 -20 388 -20Q298 -20 226.5 35.0Q155 90 114.0 187.5Q73 285 71 408Z", 771], "6": ["M54 690Q54 931 98.0 1106.5Q142 1282 223.0 1375.0Q304 1468 412 1468Q497 1468 564.5 1413.0Q632 1358 673.5 1262.0Q715 1166 724 1046H546Q535 1123 499.5 1166.5Q464 1210 412 1210Q325 1210 278.5 1087.5Q232 965 230 748H239Q268 843 328.0 897.5Q388 952 461 952Q538 952 600.0 891.5Q662 831 697.5 724.5Q733 618 733 484Q733 339 692.0 224.5Q651 110 576.5 45.0Q502 -20 407 -20Q310 -20 230.5 49.5Q151 119 102.5 277.5Q54 436 54 690ZM558 476Q558 547 538.5 606.0Q519 665 484.0 699.5Q449 734 406 734Q362 734 326.0 699.5Q290 665 269.5 605.5Q249 546 248 476Q249 405 269.0 346.0Q289 287 324.5 252.5Q360 218 403 218Q447 218 482.5 252.0Q518 286 538.0 345.0Q558 404 558 476Z", 789], "7": ["M468 1192V1202H42V1448H655V1198L289 0H102Z", 707], "8": ["M54 390Q54 479 79.0 556.0Q104 633 148.5 683.5Q193 734 246 748V758Q200 773 164.0 818.5Q128 864 108.0 932.0Q88 1000 88 1078Q88 1190 127.5 1278.5Q167 1367 237.0 1417.5Q307 1468 395 1468Q482 1468 552.5 1417.5Q623 1367 663.0 1278.5Q703 1190 703 1078Q703 999 682.5 931.5Q662 864 626.0 818.5Q590 773 545 758V748Q598 734 641.5 683.5Q685 633 710.5 556.0Q736 479 736 390Q736 273 692.0 179.5Q648 86 570.5 33.0Q493 -20 395 -20Q297 -20 219.5 33.0Q142 86 98.0 179.5Q54 273 54 390ZM547 420Q547 482 527.5 532.0Q508 582 473.5 610.0Q439 638 395 638Q351 638 316.0 610.0Q281 582 261.5 532.0Q242 482 242 420Q242 359 261.0 311.0Q280 263 314.5 236.5Q349 210 395 210Q440 210 474.5 236.5Q509 263 528.0 311.0Q547 359 547 420ZM527 1048Q527 1103 510.0 1147.0Q493 1191 463.0 1215.5Q433 1240 395 1240Q356 1240 326.5 1216.0Q297 1192 280.5 1148.0Q264 1104 264 1048Q264 991 281.0 946.0Q298 901 327.5 875.5Q357 850 395 850Q433 850 463.0 875.5Q493 901 510.0 946.0Q527 991 527 1048Z", 791], "9": ["M735 762Q736 519 692.0 342.5Q648 166 567.5 73.0Q487 -20 378 -20Q292 -20 224.5 35.0Q157 90 116.0 187.5Q75 285 66 408H243Q254 328 289.5 283.0Q325 238 378 238Q466 238 512.5 361.0Q559 484 559 704H552Q521 608 461.5 554.0Q402 500 328 500Q252 500 189.5 560.0Q127 620 92.0 726.5Q57 833 56 966Q56 1110 97.0 1224.5Q138 1339 212.0 1403.5Q286 1468 382 1468Q479 1468 558.5 1398.5Q638 1329 686.5 1171.5Q735 1014 735 762ZM232 978Q232 906 251.5 847.0Q271 788 306.0 754.0Q341 720 385 720Q428 720 463.5 754.5Q499 789 520.0 848.0Q541 907 541 976Q540 1045 519.5 1103.5Q499 1162 464.0 1197.0Q429 1232 386 1232Q343 1232 308.0 1198.0Q273 1164 252.5 1106.0Q232 1048 232 978Z", 789], "-": ["M474 478H78V714H474Z", 552], "?": ["M336 856Q380 904 403.5 953.0Q427 1002 427 1066Q427 1115 413.5 1152.5Q400 1190 376.0 1211.0Q352 1232 323 1232Q294 1232 269.0 1211.0Q244 1190 229.0 1149.5Q214 1109 212 1052H42Q44 1188 81.5 1281.5Q119 1375 182.0 1421.5Q245 1468 324 1468Q407 1468 472.0 1421.0Q537 1374 573.5 1285.5Q610 1197 610 1076Q610 958 576.5 874.0Q543 790 480 728Q445 692 424.0 656.5Q403 621 392.5 573.0Q382 525 382 456V434H223V456Q224 576 236.5 650.5Q249 725 272.5 770.0Q296 815 336 856ZM205 150Q205 195 218.5 233.0Q232 271 255.0 293.5Q278 316 306 316Q332 316 355.0 293.5Q378 271 392.0 233.0Q406 195 406 150Q406 105 392.0 66.5Q378 28 355.0 5.0Q332 -18 306 -18Q278 -18 255.0 5.0Q232 28 218.5 66.5Q205 105 205 150Z", 662] };
@@ -133,7 +133,7 @@ function renderInfo() { const box = $('infoItems'); box.replaceChildren(); for (
     d.append(t, p);
     box.append(d);
 } }
-const groups = [['General', '사이트 제목과 최상단 배너', ['title', 'banner']], ['Home', '대표 커미션 및 항공권', []], ['Info', '공지 페이지의 토글 제목과 본문', []], ['Profile', '프로필 및 메시지 아바타', ['name', 'username', 'bio', 'avatarJ', 'nameJ', 'messageAvatarJ', 'statusJ', 'nameG', 'avatarG', 'statusG']], ['D-day', '기념일 계산에 사용하는 시작 날짜', ['start']], ['Music', '음악 재생 목록 설정', ['ytPlaylist']]];
+const groups = [['General', '사이트 제목과 최상단 배너', ['title', 'banner']], ['Home', '대표 커미션 및 항공권', []], ['Info', '공지 페이지의 토글 제목과 본문', []], ['Profile', '프로필 및 메시지 아바타', ['name', 'username', 'bio', 'avatarJ', 'nameJ', 'messageAvatarJ', 'statusJ', 'nameG', 'avatarG', 'statusG']], ['D-day', '기념일 계산에 사용하는 시작 날짜', ['start']], ['Music', '음악 재생 목록 설정', ['ytPlaylist']], ['Archive', '커미션 사진과 작가명 보관', []]];
 $('edit').onclick = () => { if (!isAdmin)
     return; const fields = $('fields'); fields.replaceChildren(); const nav = document.createElement('div'); nav.className = 'edit-tabs'; const panels = document.createElement('div'); panels.className = 'edit-panels'; fields.append(nav, panels); groups.forEach(([name, hint, keys], i) => { const button = document.createElement('button'); button.type = 'button'; button.textContent = name; const panel = document.createElement('div'); panel.className = 'edit-panel'; panel.hidden = i !== 0; button.classList.toggle('active', i === 0); button.onclick = () => { [...panels.children].forEach(p => p.hidden = p !== panel); [...nav.children].forEach(b => b.classList.toggle('active', b === button)); }; nav.append(button); panels.append(panel); const h = document.createElement('h3'); h.textContent = name; const desc = document.createElement('p'); desc.className = 'edit-hint'; desc.textContent = hint; panel.append(h, desc); for (const k of keys) {
     const l = document.createElement('label');
@@ -155,7 +155,8 @@ $('edit').onclick = () => { if (!isAdmin)
     typographyEditor(panel, 'title'); if (name === 'Home') {
     photoEditor(panel);
     ticketEditor(panel);
-} if (name === 'Profile')
+} if (name === 'Archive')
+    archiveEditor(panel); if (name === 'Profile')
     messageEditor(panel); if (name === 'D-day') {
     toggle(panel, 'anniversary', '기념일 말풍선');
     toggle(panel, 'easter', '프로필 연속 클릭 이스터에그');
@@ -355,6 +356,12 @@ function addPicker(label, input, k) {
         buttons.forEach(b => b.disabled = true);
         status.textContent = '이미지 처리 중…';
         try {
+            if (k === 'archive') {
+                input.value = await readArchiveImage(f);
+                refresh();
+                status.textContent = '원본 선택 완료 · 저장하면 반영됩니다.';
+                return;
+            }
             const url = URL.createObjectURL(f);
             try {
                 const img = new Image();
@@ -396,7 +403,7 @@ function addPicker(label, input, k) {
             }
         }
         catch (e) {
-            status.textContent = '이미지를 열 수 없습니다. JPG 또는 PNG로 다시 선택해 주세요.';
+            status.textContent = k === 'archive' ? (e.message || '사진을 열 수 없습니다.') : '이미지를 열 수 없습니다. JPG 또는 PNG로 다시 선택해 주세요.';
         }
         finally {
             buttons.forEach((b, i) => b.disabled = oldDisabled[i]);
@@ -405,7 +412,7 @@ function addPicker(label, input, k) {
     };
 }
 $('close').onclick = () => $('editor').close();
-function collect() { const result = { ...config, ...Object.fromEntries(new FormData($('form'))), infoItems: [...document.querySelectorAll('.info-edit')].map(r => ({ title: r.querySelector('.info-title').value, body: r.querySelector('.info-body').value })), tracks: [...document.querySelectorAll('.track-edit')].map(row => ({ title: row.querySelector('.track-title').value, artist: row.querySelector('.track-artist').value, src: row.querySelector('.track-src').value.trim() })).filter(t => t.src) }; result.bannerGray = result.bannerGray === '1'; const photoRows = [...document.querySelectorAll('.photo-edit')].filter(r => r.querySelector('.photo-source').value); result.photos = photoRows.map(r => r.querySelector('.photo-source').value); result.commissionCredits = photoRows.map(r => r.querySelector('.commission-credit-input').value.trim()); result.commission = result.photos[0] || ''; result.messages = [...document.querySelectorAll('.message-edit')].map(r => ({ who: r.querySelector('select').value, text: r.querySelector('textarea').value })).filter(m => m.text.trim()); for (const k of ['anniversary', 'easter', 'messagesVisible', 'ticketVisible']) {
+function collect() { const result = { ...config, ...Object.fromEntries(new FormData($('form'))), infoItems: [...document.querySelectorAll('.info-edit')].map(r => ({ title: r.querySelector('.info-title').value, body: r.querySelector('.info-body').value })), tracks: [...document.querySelectorAll('.track-edit')].map(row => ({ title: row.querySelector('.track-title').value, artist: row.querySelector('.track-artist').value, src: row.querySelector('.track-src').value.trim() })).filter(t => t.src) }; result.bannerGray = result.bannerGray === '1'; const photoRows = [...document.querySelectorAll('.photo-edit')].filter(r => r.querySelector('.photo-source').value); result.photos = photoRows.map(r => r.querySelector('.photo-source').value); result.commissionCredits = photoRows.map(r => r.querySelector('.commission-credit-input').value.trim()); result.commission = result.photos[0] || ''; result.archiveItems = normalizeArchiveItems([...$('form').querySelectorAll('.archive-edit')].map(row => ({src: row.querySelector('.archive-source').value, credit: row.querySelector('.archive-credit-input').value}))); result.messages = [...document.querySelectorAll('.message-edit')].map(r => ({ who: r.querySelector('select').value, text: r.querySelector('textarea').value })).filter(m => m.text.trim()); for (const k of ['anniversary', 'easter', 'messagesVisible', 'ticketVisible']) {
     const field = $('form').querySelector('[name=' + k + ']');
     if (field)
         result[k] = field.checked;
@@ -501,7 +508,6 @@ function ytMetadata(data) {
     if (/drinks\s+or\s+coffee/i.test(title)) return ['drinks or coffee', 'ROSÉ'];
     if (/love\s+hangover/i.test(title)) return ['Love Hangover', 'JENNIE, Dominic Fike'];
     if (/handlebars/i.test(title)) return ['Handlebars', 'JENNIE, Dua Lipa'];
-    if (/walk\s+like\s+an\s+egyptian/i.test(title)) return ['Walk Like an Egyptian', 'The Bangles'];
     return [title, artist];
 }
 function floatText(el, text) {
@@ -527,7 +533,7 @@ function ytUpdate() {
         document.querySelector('.track>span').style.backgroundImage = (title === "Love Hangover" || title === "Handlebars") ? 'url("ruby-cover.webp?v=65")' : `url("https://i.ytimg.com/vi/${data.video_id}/mqdefault.jpg")`;
         ytShown = data.video_id; ytPending = false;
         $('seek').value = 100 * now / total;
-        showTime(now, total);
+        $('musicTime').textContent = fmt(now) + ' / ' + fmt(total);
     }
     $('musicCard').classList.toggle('playing', playing);
     const active = playing || state === 3 || ytPending;
@@ -562,11 +568,8 @@ audio.onended = () => loadTrack(current + 1, true);
 audio.onplay = () => { $('play').textContent = 'Ⅱ'; };
 audio.onpause = () => { $('play').innerHTML = PLAY_SVG; };
 const fmt = n => Number.isFinite(n) ? Math.floor(n / 60) + ':' + String(Math.floor(n % 60)).padStart(2, '0') : '0:00';
-// Separate cells keep the slash and the track length still while the elapsed time changes.
-function showTime(now, total) { const el = $('musicTime'); if (el.children.length !== 3) el.replaceChildren(...[0, 1, 2].map(() => document.createElement('span'))); [fmt(now), '/', fmt(total)].forEach((text, i) => el.children[i].textContent = text); }
-showTime(0, 0);
 function progress() { if (ytList)
-    return; $('seek').value = audio.duration ? 100 * audio.currentTime / audio.duration : 0; showTime(audio.currentTime, audio.duration); }
+    return; $('seek').value = audio.duration ? 100 * audio.currentTime / audio.duration : 0; $('musicTime').textContent = fmt(audio.currentTime) + ' / ' + fmt(audio.duration); }
 audio.ontimeupdate = audio.onloadedmetadata = audio.onemptied = progress;
 $('seek').oninput = () => { if (ytList) {
     if (ytReady)
@@ -588,7 +591,7 @@ function buildTracks(fields) { const box = document.createElement('section'); bo
 catch (e) {
     alert(e.message);
 } }; r.append(file, del); rows.append(r); } add.onclick = () => row(); box.append(h, hint, rows, add); fields.append(box); (config.tracks || []).forEach(row); }
-const mobileScreens = new Set(['home', 'info', 'profile', 'messages', 'music', 'memo']);
+const mobileScreens = new Set(['home', 'info', 'profile', 'messages', 'music', 'memo', 'archive']);
 const mobileViewport = window.matchMedia('(max-width:600px)');
 function tab() {
     const request = location.hash.slice(1);
@@ -597,15 +600,16 @@ function tab() {
         screen = 'info';
     if (screen === 'memo')
         screen = 'info';
-    if (!mobileViewport.matches && screen !== 'info')
+    if (!mobileViewport.matches && !['info', 'archive'].includes(screen))
         screen = 'home';
     document.documentElement.dataset.mobileScreen = screen;
     if (config.title !== undefined)
         requestAnimationFrame(() => { renderTypography(); day(); });
-    const info = screen === 'info';
-    $('homePanel').hidden = info;
+    const info = screen === 'info', archive = screen === 'archive';
+    $('homePanel').hidden = info || archive;
     $('infoPanel').hidden = !info;
-    document.querySelectorAll('[data-tab]').forEach(a => { if (a.dataset.tab === (info ? 'info' : 'home'))
+    $('archivePanel').hidden = !archive;
+    document.querySelectorAll('[data-tab]').forEach(a => { if (a.dataset.tab === (info ? 'info' : archive ? 'archive' : 'home'))
         a.setAttribute('aria-current', 'page');
     else
         a.removeAttribute('aria-current'); });
@@ -630,8 +634,8 @@ document.querySelectorAll('[data-tab],[data-mobile-tab]').forEach(a => a.addEven
         if (top < 0)
             window.scrollBy({ top: top - 10, behavior: 'auto' });
     }
-    else if (target === 'info' && window.innerWidth <= 950)
-        $('infoPanel').scrollIntoView({ block: 'start', behavior: 'smooth' });
+    else if (['info', 'archive'].includes(target) && window.innerWidth <= 950)
+        $(target === 'archive' ? 'archivePanel' : 'infoPanel').scrollIntoView({ block: 'start', behavior: 'smooth' });
 }));
 window.addEventListener('hashchange', tab);
 window.addEventListener('popstate', tab);
@@ -648,7 +652,7 @@ function upgradeToFigma() { if (config.ticketFlight !== undefined)
     return; const swap = (k, from, to) => { if (config[k] === from)
     config[k] = to; }; swap('title', 'i love you n me', 'i love you n me <3'); swap('name', 'GZ', '★'); swap('username', '@ username', '@ josephgyoza'); swap('bio', 'Joseph Joestar dream', 'Joseph Joestar 夢'); swap('ticketPassengers', 'JOSEPH JOESTAR & GYOZA', 'JOSEPH JOESTAR'); swap('ticketTo', 'CAI', 'ICN'); swap('ticketToCity', 'CAIRO', 'SEOUL'); swap('ticketSeats', '01A · 01B', '01A'); if (JSON.stringify(config.messages) === JSON.stringify([{ "who": "G", "text": "Joseph?" }, { "who": "J", "text": "Yes, sweetheart?" }, { "who": "G", "text": "Nothing…" }, { "who": "J", "text": "Miss me?" }, { "who": "G", "text": "…Yes." }, { "who": "J", "text": "Hehehe. I miss you too, darling. ♡" }]))
     config.messages = defaults.messages; }
-function normalize() { if (config.profileCardsVersion !== 1) { config.statusJ = ''; config.statusG = ''; config.profileCardsVersion = 1; } if (config.messageAvatarJ === undefined) config.messageAvatarJ = config.avatarJ || ''; upgradeToFigma(); if (JSON.stringify(config.messages) === JSON.stringify([{ "who": "J", "text": "Dinner at seven, sweetheart." }, { "who": "G", "text": "Don't be late this time." }, { "who": "J", "text": "Oh, come on!" }]))
+function normalize() { config.archiveItems = normalizeArchiveItems(config.archiveItems); if (config.profileCardsVersion !== 1) { config.statusJ = ''; config.statusG = ''; config.profileCardsVersion = 1; } if (config.messageAvatarJ === undefined) config.messageAvatarJ = config.avatarJ || ''; upgradeToFigma(); if (JSON.stringify(config.messages) === JSON.stringify([{ "who": "J", "text": "Dinner at seven, sweetheart." }, { "who": "G", "text": "Don't be late this time." }, { "who": "J", "text": "Oh, come on!" }]))
     config.messages = defaults.messages; for (const [k, v] of Object.entries(defaults))
     if (config[k] === undefined)
         config[k] = v; if (!Array.isArray(config.photos))
@@ -674,6 +678,70 @@ function photoEditor(panel) { const rows = document.createElement('div'); panel.
     b.onclick = action;
     r.append(b);
 } rows.append(r); } (config.photos || []).forEach(row); const b = document.createElement('button'); b.type = 'button'; b.textContent = '+ 사진 추가'; b.onclick = () => row(); panel.append(b); }
+
+function normalizeArchiveItems(items) {
+    return Array.isArray(items) ? items.filter(x => x && typeof x.src === 'string' && x.src.trim()).map(x => ({src:x.src.trim(), credit:typeof x.credit === 'string' ? x.credit.trim() : ''})) : [];
+}
+function readArchiveImage(file) {
+    if (!['image/jpeg','image/png','image/webp','image/gif','image/avif'].includes(file.type))
+        return Promise.reject(new Error('JPG, PNG, WEBP, GIF, AVIF 사진만 선택할 수 있어요.'));
+    if (file.size > 20 * 1024 * 1024) return Promise.reject(new Error('파일 하나당 최대 20MB입니다.'));
+    return new Promise((resolve,reject) => {
+        const reader = new FileReader();
+        reader.onload = () => resolve(reader.result);
+        reader.onerror = () => reject(new Error('사진 읽기 실패'));
+        reader.readAsDataURL(file);
+    });
+}
+function formatArchiveCredit(credit) {
+    return credit ? '© ' + credit.replace(/^©\s*/, '') : '';
+}
+function renderArchive() {
+    const items = normalizeArchiveItems(config.archiveItems);
+    const grid = $('archiveGrid');
+    grid.replaceChildren();
+    $('archiveEmpty').hidden = items.length !== 0;
+    items.forEach((item, i) => {
+        const figure = document.createElement('figure'); figure.className = 'archive-item';
+        const button = document.createElement('button'); button.type = 'button'; button.className = 'archive-thumb';
+        button.setAttribute('aria-label', '커미션 ' + (i + 1) + ' 확대');
+        const image = document.createElement('img'); image.src = item.src; image.alt = '커미션 ' + (i + 1); image.loading = 'lazy'; image.decoding = 'async';
+        button.append(image); button.onclick = () => openArchiveImage(item);
+        figure.append(button);
+        if (item.credit) {
+            const caption = document.createElement('figcaption'); setDreamText(caption, formatArchiveCredit(item.credit)); figure.append(caption);
+        }
+        grid.append(figure);
+    });
+}
+function openArchiveImage(item) {
+    $('archiveZoomImage').src = item.src;
+    const credit = $('archiveZoomCredit'); setDreamText(credit, formatArchiveCredit(item.credit)); credit.hidden = !item.credit;
+    if (!$('archiveZoom').open) $('archiveZoom').showModal();
+}
+$('archiveClose').onclick = () => $('archiveZoom').close();
+$('archiveZoom').addEventListener('click', e => { if (e.target === $('archiveZoom')) { const b = $('archiveZoom').getBoundingClientRect(); if (e.clientX < b.left || e.clientX > b.right || e.clientY < b.top || e.clientY > b.bottom) $('archiveZoom').close(); } });
+$('archiveZoom').addEventListener('close', () => $('archiveZoomImage').removeAttribute('src'));
+function archiveEditor(panel) {
+    const rows = document.createElement('div'); rows.className = 'archive-edit-list';
+    const hint = document.createElement('p'); hint.className = 'edit-hint'; hint.textContent = '사진은 크롭하거나 압축하지 않고 업로드합니다. 공개 Archive에서 열람할 수 있습니다. (파일당 최대 20MB)';
+    panel.append(hint, rows);
+    function row(item = {}) {
+        const r = document.createElement('div'); r.className = 'archive-edit';
+        const input = document.createElement('input'); input.type = 'hidden'; input.className = 'archive-source'; input.value = item.src || ''; r.append(input);
+        addPicker(r, input, 'archive');
+        const label = document.createElement('label'); label.textContent = '© 커미션 작가명';
+        const credit = document.createElement('input'); credit.className = 'archive-credit-input'; credit.placeholder = '작가명 또는 @아이디'; credit.value = item.credit || ''; label.append(credit); r.append(label);
+        const controls = document.createElement('div'); controls.className = 'archive-edit-actions';
+        for (const [text, action] of [['↑', () => { if(r.previousElementSibling) rows.insertBefore(r,r.previousElementSibling); }], ['↓', () => { if(r.nextElementSibling) rows.insertBefore(r.nextElementSibling,r); }], ['사진 항목 삭제', () => r.remove()]]) {
+            const b = document.createElement('button'); b.type='button'; b.textContent=text; b.onclick=action; controls.append(b);
+        }
+        r.append(controls); rows.append(r);
+    }
+    normalizeArchiveItems(config.archiveItems).forEach(row);
+    const add = document.createElement('button'); add.type='button'; add.textContent='+ 사진 추가'; add.onclick=()=>row(); panel.append(add);
+}
+
 const avatarGlyphs = { "J": { "box": "17 -729 409 752", "path": "M333 729V216C333 158 327 125 310 100C292 72 258 55 221 55C151 55 112 102 112 187V234H17V170C17 52 95 -23 220 -23C347 -23 426 56 426 182V729Z" }, "G": { "box": "44 -741 665 764", "path": "M709 385H405V303H627V283C627 153 531 59 398 59C324 59 257 86 214 133C166 185 137 272 137 362C137 541 239 659 393 659C504 659 584 602 604 508H699C673 656 561 741 394 741C305 741 233 718 176 671C91 601 44 488 44 357C44 133 181 -23 378 -23C477 -23 555 14 627 93L650 -4H709Z" } };
 function drawAvatarLetter(el, ch) {
     const g = avatarGlyphs[ch], ns = 'http://www.w3.org/2000/svg', svg = document.createElementNS(ns, 'svg'), p = document.createElementNS(ns, 'path');
@@ -765,7 +833,7 @@ async function putFile(file) { if (window.DREAM_PREVIEW_CONFIG && isAdmin)
 async function uploadMedia(next) { const cache = new Map(); async function convert(v) { if (typeof v !== 'string' || !v.startsWith('data:image/'))
     return v; if (!cache.has(v))
     cache.set(v, putFile(await (await fetch(v)).blob())); return cache.get(v); } for (const k of ['banner', 'bannerMobile', 'bannerSource', 'avatarJ', 'messageAvatarJ', 'avatarG', 'commission'])
-    next[k] = await convert(next[k]); next.photos = await Promise.all(next.photos.map(convert)); return next; }
+    next[k] = await convert(next[k]); next.photos = await Promise.all(next.photos.map(convert)); next.archiveItems = normalizeArchiveItems(next.archiveItems); for (const item of next.archiveItems) item.src = await convert(item.src); return next; }
 const typoMQ = matchMedia('(max-width:600px)');
 function typoSettings(kind, mobile, source = config) { const textKey = kind === 'title' ? 'title' : 'logoText'; return { text: (mobile ? source[textKey + 'Mobile'] : null) || source[textKey] || '', font: (mobile ? source[kind + 'FontMobile'] : null) || source[kind + 'Font'] || 'system' }; }
 function vectorMetrics(text, font) { const f = WORDMARK_GLYPHS[font]; if (!f || ![...text].every(c => f.glyphs[c]))
