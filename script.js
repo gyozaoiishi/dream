@@ -730,7 +730,7 @@ new ResizeObserver(updateArchiveArrows).observe($('archiveGrid'));
 function openArchiveImage(item) {
     $('archiveZoomImage').src = item.src;
     const credit = $('archiveZoomCredit'); setDreamText(credit, formatArchiveCredit(item.credit)); credit.hidden = !item.credit;
-    if (!$('archiveZoom').open) $('archiveZoom').showModal();
+    if (!$('archiveZoom').open) { $('archiveZoom').showModal(); $('archiveZoom').focus(); }
 }
 $('archiveClose').onclick = () => $('archiveZoom').close();
 $('archiveZoom').addEventListener('click', e => { if (e.target === $('archiveZoom')) { const b = $('archiveZoom').getBoundingClientRect(); if (e.clientX < b.left || e.clientX > b.right || e.clientY < b.top || e.clientY > b.bottom) $('archiveZoom').close(); } });
