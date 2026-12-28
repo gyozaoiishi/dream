@@ -713,7 +713,20 @@ function renderArchive() {
         }
         grid.append(figure);
     });
+    grid.scrollLeft = 0;
+    $('archivePrev').hidden = $('archiveNext').hidden = items.length < 2;
+    updateArchiveArrows();
 }
+function updateArchiveArrows() {
+    const grid = $('archiveGrid');
+    $('archivePrev').disabled = grid.scrollLeft < 2;
+    $('archiveNext').disabled = grid.scrollLeft > grid.scrollWidth - grid.clientWidth - 2;
+}
+function moveArchive(step) { const grid = $('archiveGrid'); grid.scrollBy({ left: step * (grid.clientWidth + 12), behavior: 'smooth' }); }
+$('archivePrev').onclick = () => moveArchive(-1);
+$('archiveNext').onclick = () => moveArchive(1);
+$('archiveGrid').addEventListener('scroll', updateArchiveArrows, { passive: true });
+new ResizeObserver(updateArchiveArrows).observe($('archiveGrid'));
 function openArchiveImage(item) {
     $('archiveZoomImage').src = item.src;
     const credit = $('archiveZoomCredit'); setDreamText(credit, formatArchiveCredit(item.credit)); credit.hidden = !item.credit;

@@ -1638,3 +1638,17 @@ img.dream-inline-emoji {
 .archive-edit-actions {display:flex;gap:6px;flex-wrap:wrap}
 #musicCard .music-progress {align-items:stretch}
 #musicCard #musicTime {display:block;width:100%;align-self:stretch;text-align:center;font-variant-numeric:tabular-nums;margin:0}
+
+/* Archive slider — one commission at a time, never cropped. */
+.archive-slider {position:relative}
+.archive-grid {display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain}
+.archive-grid::-webkit-scrollbar {display:none}
+.archive-item {flex:0 0 100%;scroll-snap-align:start;scroll-snap-stop:always}
+.archive-thumb {border:0;background:#fff}
+.archive-thumb img {object-fit:contain}
+.archive-arrow {position:absolute;top:calc((100% - 24px)/2);transform:translateY(-50%);width:32px;height:32px;padding:0;border:1px solid #ddd;border-radius:50%;background:#fffd;color:#111;font-size:20px;line-height:1;cursor:pointer}
+.archive-arrow[hidden] {display:none}
+.archive-arrow:disabled {opacity:0;pointer-events:none}
+#archivePrev {left:6px}
+#archiveNext {right:6px}
+@media (hover:none){.archive-arrow{display:none}}
