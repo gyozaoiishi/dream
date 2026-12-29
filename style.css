@@ -1657,3 +1657,17 @@ img.dream-inline-emoji {
 .archive-arrow:disabled {opacity:.28;cursor:default}
 #archivePrev {grid-column:1}
 #archiveNext {grid-column:3}
+
+/* V85: larger commission frames on Archive only. Keep the slider gap at 12px. */
+#archiveContent {padding: 10px 8px 14px}
+#archiveContent .archive-thumb {aspect-ratio: 3 / 4}
+#archiveContent .archive-thumb img {object-fit: contain; object-position: center}
+#archiveContent .archive-slider:has(.archive-arrow:not([hidden])) {
+  grid-template-columns: 24px minmax(0,1fr) 24px;
+  column-gap: 3px;
+  margin-inline: -3px;
+}
+#archiveContent .archive-arrow {width: 24px; min-width: 24px; height: 48px}
+@media(max-width:600px) {
+  #archiveContent {padding: 8px 4px 12px}
+}
